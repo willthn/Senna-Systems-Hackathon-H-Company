@@ -1,0 +1,6 @@
+{
+  "driver_1022": {"description": "male, 35-45, slightly tense but professional", "voice": "Chris", "voice_id": "iP95p4xoKVk53GoZ742B", "tempo": 1.15},
+  "driver_1015": {"description": "female, 30-40, neutral (also in recall_1015)", "voice": "Sarah", "voice_id": "EXAVITQu4vr4xnSDxMaL", "tempo": 1.15},
+  "supervisor": {"description": "male, 45-55, calm (David MERCIER)", "voice": "Bill", "voice_id": "pqHfZKP75CvOlQylNhV4", "tempo": 1.15},
+  "senna": {"description": "calm, clear, slightly slower", "voice": "River", "voice_id": "SAz9YHcvj6GT2YYXdXww", "tempo": 1.10}
+}

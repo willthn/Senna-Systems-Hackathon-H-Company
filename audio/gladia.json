@@ -1,0 +1,23 @@
+{
+  "_note": "Gladia transcription rules shared by audio/voices.py verify and the live controller session (W4, POST /api/gladia/session, under realtime_processing). solaria-1 is the model available live.",
+  "model": "solaria-1",
+  "language": "en",
+  "custom_vocabulary_config": {
+    "default_intensity": 0.5,
+    "vocabulary": [
+      {"value": "République", "language": "fr", "pronunciations": ["republic", "republique", "ray public", "the public"]},
+      {"value": "Drapeau", "language": "fr", "pronunciations": ["depot", "de grappes", "drapo", "draw po", "tapestry"]},
+      {"value": "Valmy", "language": "fr", "pronunciations": ["valmi", "val me"]},
+      {"value": "Darcy", "language": "fr"},
+      {"value": "Mercier", "language": "fr", "pronunciations": ["mercy a", "mer see a"]}
+    ]
+  },
+  "custom_spelling_config": {
+    "spelling_dictionary": {
+      "1022": ["one hundred two two", "one hundred and two two", "one o two two", "one oh two two", "ten twenty two", "ten twenty-two"],
+      "1015": ["one o one five", "one oh one five", "ten fifteen", "one hundred and five"],
+      "T209": ["t two hundred nine", "t two o nine", "t two oh nine"],
+      "T206": ["t two hundred six", "t two o six", "t two oh six"]
+    }
+  }
+}

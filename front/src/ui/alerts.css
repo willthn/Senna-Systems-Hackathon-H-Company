@@ -1,0 +1,124 @@
+/* Alarms' visual companions, the demo start button, the step guide and the sound controls. */
+
+/* ------------------------------------------------------ ringing call, dangerous order */
+.callcard-icon-ringing svg, .ccb-call-pulse svg { transform-origin: 50% 60%; animation: phone-shake 1.2s ease-in-out infinite; }
+@keyframes phone-shake {
+  0%, 55%, 100% { transform: rotate(0); }
+  5%, 15%, 25%, 35%, 45% { transform: rotate(-14deg); }
+  10%, 20%, 30%, 40%, 50% { transform: rotate(14deg); }
+}
+.callcard-ringing { animation: callcard-glow 1.4s ease-in-out infinite; }
+@keyframes callcard-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 156, 75, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(26, 156, 75, .28); }
+}
+.alertmsg-flash { animation: alert-flash .9s ease-in-out infinite; }
+@keyframes alert-flash {
+  0%, 100% { border-color: color-mix(in srgb, var(--color-danger) 35%, transparent); box-shadow: 0 0 0 0 rgba(215, 55, 43, 0); }
+  50% { border-color: var(--color-danger); box-shadow: 0 0 0 3px rgba(215, 55, 43, .35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callcard-icon-ringing svg, .ccb-call-pulse svg, .callcard-ringing, .alertmsg-flash { animation: none; }
+  .alertmsg-flash { border-color: var(--color-danger); }
+}
+
+/* ---------------------------------------------------------------- start the demo */
+.startdemo { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.startdemo-btn { min-width: 180px; height: 38px; font-size: var(--fs-lg); }
+.startdemo-error { max-width: 340px; font-size: var(--fs-sm); color: var(--color-danger); text-align: center; }
+
+/* ------------------------------------------------------------------- step guide */
+.guide { flex: none; width: clamp(560px, 62%, 760px); margin: 2px auto 0; padding: 0 0 var(--space-2); }
+.guide-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-1); list-style: none; margin: 0; padding: 0; }
+.guide-step { display: inline-flex; align-items: center; gap: 5px; flex: none; font-size: var(--fs-sm); color: var(--color-text-faint); white-space: nowrap; }
+.guide-step + .guide-step::before { content: ""; width: 8px; height: 1px; background: var(--color-border-strong); margin-right: 2px; }
+.guide-n {
+  width: 15px; height: 15px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px;
+  border: 1px solid var(--color-border-strong); color: var(--color-text-faint); font-variant-numeric: tabular-nums;
+}
+.guide-done { color: var(--color-text-muted); }
+.guide-done .guide-n { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.guide-current { color: var(--color-text); font-weight: var(--fw-medium); }
+.guide-current .guide-n { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ink-text); }
+.guide-busy { position: relative; height: 2px; margin-top: 4px; border-radius: 1px; background: var(--color-surface-sunken); overflow: hidden; }
+.guide-busy::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; background: var(--color-ink); border-radius: 1px; animation: guide-slide 1.4s ease-in-out infinite; }
+@keyframes guide-slide { from { left: -30%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .guide-busy::after { animation: none; left: 0; width: 100%; opacity: .35; } }
+.guide-hint { margin-top: 3px; font-size: var(--fs-sm); color: var(--color-text-muted); line-height: 1.35; }
+
+/* --------------------------------------------------------------- sound controls */
+.soundbar {
+  flex: none; width: 100%; padding: 7px var(--space-4); border: none; border-bottom: 1px solid color-mix(in srgb, var(--color-warn) 45%, transparent);
+  background: var(--color-warn-soft); color: var(--color-text); font: inherit; font-size: var(--fs-lg); font-weight: var(--fw-medium);
+  text-align: center; cursor: pointer;
+}
+.soundbar:hover { background: color-mix(in srgb, var(--color-warn) 20%, var(--color-warn-soft)); }
+.soundtoggle {
+  width: 24px; height: 24px; padding: 0; display: inline-grid; place-items: center; cursor: pointer;
+  border: none; border-radius: var(--radius-md); background: transparent; color: var(--color-text-muted);
+}
+.soundtoggle:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+.soundtoggle[aria-pressed="true"] { color: var(--color-danger); }
+.col-title { justify-content: space-between; }
+.col-tools { display: inline-flex; align-items: center; gap: var(--space-2); }
+.restartdemo { border: none; background: transparent; padding: 2px 6px; font: inherit; font-size: var(--fs-sm); color: var(--color-text-muted); cursor: pointer; border-radius: var(--radius-md); }
+.restartdemo:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+.restartdemo-confirm { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.restartdemo-confirm .restartdemo-yes { color: var(--color-danger); }
+
+/* ------------------------------------------------------------------ sound lab */
+.lab { max-width: 760px; margin: 0 auto; padding: var(--space-8) var(--space-5); height: 100%; overflow-y: auto; }
+.lab-title { font-size: 20px; font-weight: var(--fw-medium); margin: 0 0 var(--space-2); }
+.lab-h2 { font-size: var(--fs-lg); font-weight: var(--fw-medium); margin: var(--space-6) 0 2px; }
+.lab-note { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--fs-base); }
+.lab-chosen { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-muted); font-size: var(--fs-base); }
+.lab-row { display: grid; grid-template-columns: 78px 28px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-top: var(--space-2); background: var(--color-surface); }
+.lab-row-on { border-color: var(--color-text); }
+.lab-play { height: 28px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); font: inherit; font-size: var(--fs-base); cursor: pointer; }
+.lab-play[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ink-text); }
+.lab-id { font-weight: var(--fw-medium); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.lab-text { display: flex; flex-direction: column; min-width: 0; }
+.lab-name { font-size: var(--fs-base); font-weight: var(--fw-medium); }
+.lab-desc { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.lab-use { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-base); cursor: pointer; }
+
+/* ------------------------------------------------------------ "Agent tabs" toggle */
+.chat-head .tabstoggle { margin-left: auto; }
+.tabstoggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; cursor: pointer; font: inherit; font-size: var(--fs-sm);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-xl); background: var(--color-surface); color: var(--color-text);
+}
+.tabstoggle:hover { background: var(--color-surface-sunken); }
+.tabstoggle[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ink-text); }
+.tabstoggle-n { opacity: .65; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------- tram 1015 wait banner */
+.passbanner {
+  flex: none; width: clamp(560px, 62%, 760px); margin: 2px auto var(--space-2); padding: 7px var(--space-3); border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border); background: var(--color-surface); font-size: var(--fs-base); color: var(--color-text);
+  transition: opacity .55s ease; animation: passbanner-in .25s ease-out both;
+}
+@keyframes passbanner-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.passbanner-out { opacity: 0; }
+.passbanner-blocked, .passbanner-failed { background: var(--color-warn-soft); border-color: color-mix(in srgb, var(--color-warn) 40%, transparent); }
+.passbanner-countdown { border-color: var(--color-text-faint); }
+.passbanner-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.passbanner-text { flex: 1; min-width: 0; line-height: 1.4; }
+.passbanner-text b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.passbanner-bar { margin-top: 6px; height: 3px; border-radius: 2px; background: var(--color-surface-sunken); overflow: hidden; }
+.passbanner-fill { display: block; height: 100%; background: var(--color-ink); border-radius: 2px; }
+.passbanner-progress .passbanner-fill { transition: width .5s ease; }
+.passbanner-error { margin-top: 5px; font-size: var(--fs-sm); color: var(--color-danger); }
+@media (prefers-reduced-motion: reduce) { .passbanner { animation: none; } }
+
+/* ------------------------------------------- on the Claude-desktop layout (live.css) */
+.topnav-right { gap: var(--space-3); }
+.topnav-right .col-tools { margin-right: var(--space-2); }
+.live-titlebar .tabstoggle { margin-left: auto; }
+/* The step guide and the 1015 banner sit above the history, as wide as the thread. */
+.live-body .guide, .live-body .passbanner { width: min(752px, calc(100% - 48px)); }
+.live-body .guide { padding-top: var(--space-3); }
+/* The Environment column (env.css) holds the agent tabs; below 1100 px it is a drawer. */
+/* The dangerous order in the history flashes like the old alert card did. */
+.center-history .vrow-alert { animation: alert-flash .9s ease-in-out infinite; border-color: var(--color-danger); }
+@media (prefers-reduced-motion: reduce) { .center-history .vrow-alert { animation: none; } }

@@ -1,0 +1,96 @@
+/* Mock cockpit page (?mock=1) — layout glue around ui/ primitives.
+   Layout: rail | call + transcript | chat with validation. */
+
+.shell-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  /* ~24% of the width like the reference, so it holds from a laptop to a 1080p screen */
+  grid-template-columns: clamp(340px, 24vw, 460px) minmax(0, 1fr);
+}
+.shell-body > * { min-height: 0; min-width: 0; }
+
+/* ------------------------------------------------------------- call column */
+
+.call-col {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-5) var(--space-4);
+  border-right: 1px solid var(--color-border);
+}
+.col-title {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+.call-cards { flex: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.call-col .feed-fill { flex: 1; min-height: 0; margin-top: var(--space-3); border-top: 1px solid var(--color-border); }
+
+/* -------------------------------------------------------------- chat column */
+
+.chat-col { display: flex; flex-direction: column; }
+
+.chat-head {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-6);
+}
+.chat-title { font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--color-text); }
+.chat-subtitle { font-size: var(--fs-base); color: var(--color-text-faint); }
+
+.thread-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.thread-inner {
+  width: clamp(560px, 62%, 760px);
+  margin: 0 auto;
+  padding: var(--space-5) 0 var(--space-6);
+  display: flex;
+  flex-direction: column;
+}
+.composer-wrap {
+  flex: none;
+  padding: var(--space-2) var(--space-5) var(--space-4);
+  display: flex;
+  justify-content: center;
+}
+.composer-inner { width: clamp(560px, 62%, 760px); display: flex; flex-direction: column; gap: var(--space-2); }
+
+.thread-inner .card + .message,
+.thread-inner .message + .card,
+.thread-inner .card + .card,
+.thread-inner .message + .actions-list,
+.thread-inner .actions-list + .message { margin-top: var(--space-5); }
+
+.chat-p { margin: 0 0 var(--space-2); }
+.chat-p:last-child { margin-bottom: 0; }
+.chat-muted { color: var(--color-text-muted); }
+.thread-inner .message + .message,
+.thread-inner .message + .trace,
+.thread-inner .trace + .message { margin-top: var(--space-5); }
+.thread-inner .message .steplist { margin-top: var(--space-3); }
+
+.agents-status {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-sm); color: var(--color-text-muted);
+}
+.agents-status .btn { margin-left: auto; }
+.chat-col .composer {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 5%);
+  padding: 8px 8px 6px 12px;
+}
+.chat-col .composer:focus-within { border-color: var(--color-text-faint); }
+.chat-col .composer-send:disabled { opacity: .35; }
+.composer-inner { gap: var(--space-3); }
+
+.call-col .call-questions { margin-top: var(--space-4); }
+.thread-inner { gap: var(--space-4); }
+.thread-inner .message + .message, .thread-inner .message + .trace, .thread-inner .trace + .message { margin-top: 0; }

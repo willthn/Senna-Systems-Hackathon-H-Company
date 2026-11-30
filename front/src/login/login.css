@@ -1,0 +1,208 @@
+/* Demo login gate. Plain white page, centered column. Colours come from applyTheme() vars. */
+
+.login {
+  position: relative;
+  height: 100%;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Left half: the form, exactly as before. */
+.login-side {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Extra bottom padding lifts the block slightly above the exact middle (optical centre). */
+  padding: var(--space-8) var(--space-8) calc(var(--space-8) + 12vh);
+}
+
+/* Right side: the animated grid. It starts exactly at the form's right edge
+   (the form column is centred at 25% of the width and is 360 px wide). */
+.login-visual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(25% + 180px);
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 60%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 60%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login-visual { display: none; }
+}
+
+.login-column {
+  width: 100%;
+  max-width: 360px;
+  /* Slightly left of the grid's first line, so the field borders never sit on a cell edge. */
+  transform: translateX(-16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.login-logo {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Floating label, like the reference: the label sits inside the empty field, and moves up onto
+   the top border (with a white notch behind it) when the field is focused or filled. */
+.login-field {
+  position: relative;
+}
+
+.login-field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-field label {
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  background: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: top 150ms ease, font-size 150ms ease, color 150ms ease;
+}
+
+.login-field:focus-within label,
+.login-field.is-filled label,
+.login-field:has(input:-webkit-autofill) label {
+  top: 0;
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.login-field input:focus {
+  border-color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.login-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.login-submit {
+  height: 36px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-text);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.login-submit:hover { background: var(--color-ink); }
+.login-submit:focus-visible { outline: 2px solid var(--color-text-muted); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ TransitGrid */
+
+.tg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tg-cell,
+.tg-curve {
+  fill: none;
+  stroke: var(--color-text-faint);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  /* With non-scaling-stroke Chrome measures the dash on screen, not in pathLength units, so a
+     dash of 1 stops short of the corner once the grid is scaled up. A dash and gap of 3 cover
+     any scale up to 3x: offset 3 hides the line, offset 0 shows all of it. */
+  stroke-dasharray: 3;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+/* A cell outline draws itself in, and fades out when the cluster shrinks. */
+.tg-cell { stroke: var(--color-text-faint); stroke-opacity: 0.55; animation-name: tg-cell-in; }
+.tg-cell-out { animation-name: tg-cell-out; animation-timing-function: ease; }
+/* A curve draws across its cell, stays a moment, then fades. */
+.tg-curve { animation-name: tg-curve; }
+
+@keyframes tg-cell-in {
+  from { stroke-dashoffset: 3; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tg-cell-out {
+  from { stroke-dashoffset: 0; opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 0; }
+}
+/* Quick draw corner to corner, then it stays whole and only fades: it never stops half-way. */
+@keyframes tg-curve {
+  0% { stroke-dashoffset: 3; opacity: 1; }
+  12% { stroke-dashoffset: 0; opacity: 1; }
+  78% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.tg-photo {
+  animation-name: tg-fade;
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+}
+/* Slow zoom inside the cell while the photo is shown, slightly muted like the reference. */
+.tg-photo-img {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: saturate(0.6) contrast(0.92);
+  animation-name: tg-zoom;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.tg-photo-frame { fill: none; stroke: var(--color-text-faint); stroke-opacity: 0.55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+@keyframes tg-fade {
+  0% { opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes tg-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-cell, .tg-curve, .tg-photo, .tg-photo-img { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+}

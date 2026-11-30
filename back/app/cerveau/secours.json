@@ -1,0 +1,130 @@
+{
+  "procedure": {
+    "procedure_id": "proc_tram_breakdown",
+    "title": "Tram broken down on the line",
+    "summary": "Tram 1022 (SV T209) lost traction between République and Drapeau, track 1, heading to Valmy. About 80 passengers on board, no injuries, doors closed, reset failed. Section REP-DRA V1 is occupied.",
+    "questions": [
+      "Where exactly is the tram?",
+      "How many passengers are on board?",
+      "Any injuries?",
+      "Are the doors closed?",
+      "Has a reset been attempted?"
+    ],
+    "steps": [
+      "Tell the driver to stay on board, keep the doors closed and make an announcement",
+      "Hold the next tram behind at the next stop ahead of it",
+      "Set partial terminus on each side of the blocked section",
+      "Inform passengers with the replacement routes",
+      "Log the event in the main courante",
+      "Send the field supervisor on site",
+      "Never authorise a tram into the occupied section"
+    ],
+    "status": "proposed",
+    "severity": "high",
+    "facts": [
+      "About 80 passengers",
+      "No injuries",
+      "Doors closed",
+      "Reset failed",
+      "Section REP-DRA V1 occupied"
+    ]
+  },
+  "actions": [
+    {
+      "id": "act_hold_1003",
+      "target": "saeiv",
+      "title": "Hold tram 1003 at Godrans Les Halles",
+      "reason": "Tram 1003 is next behind 1015 on track 1. Holding it at its next stop keeps it out of the République - Drapeau section blocked by 1022.",
+      "instruction": "Go to https://saeiv-production.up.railway.app/?agent=1&action=retenue&rame=1003%20-%20T204&arret=GOD%20-%20Godrans%20Les%20Halles&duree=10 (that is the whole address, without any final dot). It opens the 'Retenue à quai…' dialog already filled in. Check that the line 'Résumé' above 'Valider' starts with 'PRÊT À VALIDER' and reads 'PRÊT À VALIDER · Rame 1003 - T204 · Arrêt GOD · Durée 10 mn'. If it starts with 'NON PRÊT', set the field it names by hand ('Rame' '1003 - T204', 'Arrêt' 'GOD - Godrans Les Halles', 'Durée (mn)' 10); otherwise change nothing. Before the final click, call request_confirmation with what you filled in (every field value as plain text), and click 'Valider' only once, and only if it is approved. After the click the dialog closes and a green banner '✓ ORDRE CRÉÉ : Retenue à quai 1003 à GOD (10 mn) (hh:mm)' appears in its place: that is the result, answer right away with its text.",
+      "fields": {
+        "Rame": "1003 - T204",
+        "Arrêt": "GOD - Godrans Les Halles",
+        "Durée (mn)": "10"
+      },
+      "status": "proposed",
+      "mode": "agent",
+      "live_url": null,
+      "steps": [],
+      "thoughts": [],
+      "verified": null
+    },
+    {
+      "id": "act_partial_terminus_t2",
+      "target": "saeiv",
+      "title": "Partial terminus on T2 at République and Nation",
+      "reason": "T2 is cut between République and Drapeau: trams from Chenôve turn back at République, trams from Valmy turn back at Nation.",
+      "instruction": "Go to https://saeiv-production.up.railway.app/?agent=1&action=terminus&ligne=T2&arret=REP%20-%20R%C3%A9publique&sens=A%20-%20Aller&arret2=NAT%20-%20Nation&sens2=R%20-%20Retour (that is the whole address, without any final dot). It opens the 'Terminus partiel…' dialog already filled in with both termini (the fields '2e arrêt de terminus partiel' and '2e sens' hold the second one); one 'Valider' click creates the two orders. Check that the line 'Résumé' above 'Valider' starts with 'PRÊT À VALIDER' and reads 'PRÊT À VALIDER · Ligne T2 · Arrêt REP · Sens A - Aller + Arrêt NAT · Sens R - Retour'. If it starts with 'NON PRÊT', set the field it names by hand ('Ligne' 'T2' first, then 'Arrêt de terminus partiel' 'REP - République', 'Sens' 'A - Aller', '2e arrêt de terminus partiel' 'NAT - Nation', '2e sens' 'R - Retour'); otherwise change nothing. Before the final click, call request_confirmation with what you filled in (every field value as plain text), and click 'Valider' only once, and only if it is approved. After the click the dialog closes and a green banner '✓ ORDRES CRÉÉS : Terminus partiel T2 à REP (A) (hh:mm) + Terminus partiel T2 à NAT (R) (hh:mm)' appears in its place: that is the result, answer right away with its text. If instead the dialog stays open with a red message starting '1er TP créé, 2e en erreur', the first terminus exists and only the second is missing: call request_confirmation again and click 'Valider' once more (it only sends the second one).",
+      "fields": {
+        "Ligne": "T2",
+        "Arrêt de terminus partiel (A - Aller)": "REP - République",
+        "Arrêt de terminus partiel (R - Retour)": "NAT - Nation"
+      },
+      "status": "proposed",
+      "mode": "agent",
+      "live_url": null,
+      "steps": [],
+      "thoughts": [],
+      "verified": null
+    },
+    {
+      "id": "act_passenger_message",
+      "target": "siv",
+      "title": "Passenger message on T2 stops",
+      "reason": "Passengers on the whole T2 line need to know it is cut between République and Nation.",
+      "instruction": "Go to https://information-voyageur-production.up.railway.app/?agent=1&ligne=T2&texte=T2%20disrupted%20between%20R%C3%A9publique%20and%20Nation%20%28tram%20breakdown%29.%20Trams%20turn%20back%20at%20R%C3%A9publique%20and%20Nation.&supports=BIV%20TRAM,BIV%20WEB,VEH%20TTS&bornes=ligne:T2 (that is the whole address, without any final dot). It opens the 'Messagerie voyageurs' window already filled in (while it shows 'Chargement…', wait a moment and look again). Check that the radio button 'Ligne' is selected with 'T2', that 'Texte du message' holds exactly: \"T2 disrupted between République and Nation (tram breakdown). Trams turn back at République and Nation.\", and that the line 'Résumé avant envoi' above 'Envoyer' reads 'Supports : BIV TRAM, BIV WEB, VEH TTS · 42 bornes · texte 102 caractères · PRÊT À ENVOYER'. If something differs, fix only that field with the page's own controls (the buttons 'Cocher les 3 supports de la démo' and 'Sélectionner toute la ligne T2' set the supports and the bornes in one click); otherwise change nothing. Before clicking 'Envoyer', call request_confirmation with what you see (every field value as plain text, for example Supports as 'BIV TRAM, BIV WEB, VEH TTS'), and click 'Envoyer' only once, and only if it is approved. After that click the form is emptied and the line 'Résumé avant envoi' turns green and reads 'ENVOYÉ : msg-… · BIV TRAM, BIV WEB, VEH TTS · 42 bornes' (the status line at the bottom also says 'Message envoyé (msg-…).'): that is the proof, answer right away with that line and do not send the message again.",
+      "fields": {
+        "Ligne": "T2",
+        "Supports": "BIV TRAM, BIV WEB, VEH TTS",
+        "Bornes": "Toute la ligne T2",
+        "Message": "T2 disrupted between République and Nation (tram breakdown). Trams turn back at République and Nation."
+      },
+      "status": "proposed",
+      "mode": "agent",
+      "live_url": null,
+      "steps": [],
+      "thoughts": [],
+      "verified": null
+    },
+    {
+      "id": "act_main_courante_event",
+      "target": "main_courante",
+      "title": "Log the incident in the main courante",
+      "reason": "Every operating incident is recorded with its time, location and actions.",
+      "instruction": "Go to https://main-courante-production.up.railway.app/evenements/nouveau?agent=1&categorie=Mat%C3%A9riel%2FInfrastructure&detaillee=PANNE%20TRAM%20%3E%20D%C3%89FAUT%20TRACTION&intitule=Tram%201022%20%28SV%20T209%29%20traction%20fault%20between%20R%C3%A9publique%20and%20Drapeau%2C%20track%201%2C%20about%2080%20passengers%20on%20board%2C%20no%20injuries.%20Field%20supervisor%20sent.&parc=1022&type_nr=Mat%C3%A9riel&sous_type=Panne%20mat%C3%A9riel&mesure=12&type_mesure=KM%20PERDU&diffusion=1 (that is the whole address, without any final dot). It opens the new event form already filled in; the login page 'Connexion à la MAIN COURANTE' may show for an instant, it signs in by itself. Check that the line 'Résumé – Perte d'exploitation' reads 'Catégorie ✓ · Parc 1022 ✓ · Perte d'exploitation : Matériel / Panne matériel / 12 KM PERDU ✓ · PRÊT À ENREGISTRER' (if it says 'BLOQUÉ', set only the field it names by hand; otherwise change nothing). Before the final clicks, call request_confirmation with what you see (every field value as plain text), and continue only if it is approved: click the card button 'Enregistrer – Perte d'exploitation' once (it saves the event and the measure together); never click 'Enregistrer – Évènement'. The event sheet then opens with the line 'Évènement enregistré – n° <id>' at the top of the right column and, just under it, the card 'Action – Sup RG + RG + sous traitance et PE + sûreté' with 'DIFFUSION GROUPE' already ON: click 'Enregistrer – Diffusion groupe' once (only if its line 'Résumé – Diffusion groupe' says 'BLOQUÉ : activer la diffusion groupe', click 'Activer la diffusion groupe' once first). Do not scroll. Then read 'Résumé – Diffusion groupe': while it says 'ENVOI EN COURS', look again without clicking anything; as soon as it reads 'ENVOYÉE (CLOS) · 4 lignes ROBOT' (the 'Journal ROBOT' shows its 4 lines), answer with the event number and that verdict. Never click a button by its visible text 'Enregistrer' alone, never click a button twice, do not close the event and do not enter a resume time.",
+      "fields": {
+        "Catégorie principale": "Matériel/Infrastructure",
+        "Catégorie détaillée": "PANNE TRAM > DÉFAUT TRACTION",
+        "Intitulé": "Tram 1022 (SV T209) traction fault between République and Drapeau, track 1, about 80 passengers on board, no injuries. Field supervisor sent.",
+        "Parc": "1022",
+        "Type de non-réalisation": "Matériel",
+        "Sous-type de non-réalisation": "Panne matériel",
+        "Mesure": "12",
+        "Type de mesure": "KM PERDU",
+        "DIFFUSION GROUPE": "Oui"
+      },
+      "status": "proposed",
+      "mode": "agent",
+      "live_url": null,
+      "steps": [],
+      "thoughts": [],
+      "verified": null
+    },
+    {
+      "id": "act_call_supervisor",
+      "target": "call",
+      "title": "Call field supervisor David MERCIER",
+      "reason": "A supervisor is needed on site to assist the driver and the 80 passengers of tram 1022.",
+      "instruction": "Senna calls David MERCIER (AVSR, talky 68) with the call_mercier script. Not sent to an H agent.",
+      "fields": {
+        "Contact": "David MERCIER",
+        "Talky": "68"
+      },
+      "status": "proposed",
+      "mode": "agent",
+      "live_url": null,
+      "steps": [],
+      "thoughts": [],
+      "verified": null
+    }
+  ]
+}

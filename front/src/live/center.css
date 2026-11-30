@@ -1,0 +1,181 @@
+/* The centre column: the thread scrolls above (notes, one block per agent, the closure and the recap),
+   the Ask Senna box sits below. Popups and alerts are laid over the column (popup.css, alert.css). */
+
+.center-col { position: relative; min-width: 0; --center-fs: 13.5px; --center-fs-sm: 12px; }
+.center-inner { width: min(752px, calc(100% - 48px)); margin: 0 auto; }
+
+/* The thread: anchored to the TOP and only growing downwards, like a chat log: a new item never moves the ones above
+   it (until the thread is longer than the column and scrolls). With no incident yet, the welcome card is centred. */
+.center-history { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.center-history-inner {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: var(--space-4) 0 12px;
+}
+.center-history-empty { margin-top: auto; margin-bottom: auto; }
+.center-wait { color: var(--color-text-faint); font-size: var(--center-fs); text-align: center; padding: var(--space-4) 0; }
+
+/* A quiet line of the story: a decision taken, what happened. */
+.note { display: flex; align-items: center; gap: var(--space-3); padding: 4px var(--space-2); font-size: var(--center-fs); color: var(--color-text-muted); }
+.note-mark { flex: none; width: 16px; height: 16px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--color-surface-sunken); color: var(--color-text-faint); }
+.center-accept .note { font-size: var(--center-fs-sm); }
+/* A thin divider under the acceptance line: it fades out at both ends and separates it from the decisions below. */
+.center-accept::after {
+  content: ""; display: block; height: 1px; margin: 10px 8px 6px;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong) 14%, var(--color-border-strong) 86%, transparent);
+}
+.note-ok .note-mark { background: var(--color-ok); color: #fff; }
+.note-bad .note-mark { background: var(--color-danger); color: #fff; }
+.note-text { flex: 1; min-width: 0; }
+.note-text b { font-weight: var(--fw-medium); color: var(--color-text); }
+.note-link {
+  border: 0; background: none; padding: 0; cursor: pointer; font-size: var(--center-fs-sm); color: var(--color-text-muted);
+  text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px;
+}
+.note-link:hover { color: var(--color-text); }
+
+.center-qa { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
+.center-q {
+  align-self: flex-end; max-width: 80%;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-controller-bubble); border-radius: 12px;
+  font-size: var(--center-fs);
+}
+.center-a {
+  align-self: flex-start; max-width: 90%;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-senna-bubble); border-radius: 12px;
+  font-size: var(--center-fs);
+}
+.center-a-error { color: var(--color-danger); }
+
+/* Senna's own messages in the thread (plain text, like a chat reply), the close button and the recap. */
+.cmsg { padding: 2px var(--space-2); font-size: var(--center-fs); line-height: 1.5; color: var(--color-text); }
+.cmsg-who { font-size: var(--center-fs-sm); color: var(--color-senna-label); margin-bottom: 2px; }
+.cmsg-title { font-weight: var(--fw-medium); margin-bottom: 3px; }
+.cmsg-list { margin: 0; padding-left: 18px; color: var(--color-text); }
+.cmsg-list li { padding: 1px 0; }
+.cmsg-list li::marker { color: var(--color-text-faint); }
+.cmsg-tool { color: var(--color-text-faint); }
+.cmsg-line { padding: 4px var(--space-2); }
+.cmsg-foot { margin-top: 4px; font-size: var(--center-fs-sm); color: var(--color-text-muted); }
+.center-closure { padding: 2px var(--space-2); }
+.center-recap-inline { margin-top: 4px; }
+
+/* ----------------------------------------- the status header: what to do next + how far the agents are */
+
+/* The pass notice floats over the top of the thread (position: absolute): when it comes and goes, nothing in the
+   thread moves. */
+.center-head { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 12px 0 0; pointer-events: none; }
+.center-head .center-inner { pointer-events: auto; }
+/* Nothing in the thread yet: the SAME card, only placed in the vertical middle of the free space above the Ask Senna
+   box. It leaves the flow; the glide to the top is a pure move (see StepGuide). */
+.center-head-hero { position: absolute; inset: 0 0 96px 0; z-index: 1; display: flex; align-items: center; padding: 0; background: none; pointer-events: none; }
+.center-head-hero::after { display: none; }
+.center-head-hero .center-inner { pointer-events: none; }
+.center-head-hero .sg { pointer-events: auto; }
+
+/* Next step: a small chip with the current instruction, an n/N, a short hint and a thin segmented bar.
+   Everything inside is in em: the font size of .sg is the only knob. */
+.sg {
+  font-size: var(--center-fs); padding: .67em 1.04em .82em; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-surface);
+  box-shadow: 0 6px 18px -10px rgba(20, 20, 19, .22);
+}
+.sg-row { display: flex; align-items: center; gap: .9em; }
+.sg-count {
+  flex: none; min-width: 2.6em; height: 1.75em; padding: 0 .6em; border-radius: 1em; display: inline-grid; place-items: center;
+  background: var(--color-ink); color: var(--color-ink-text); font-size: .85em; font-weight: var(--fw-medium);
+  transition: background-color .25s ease;
+}
+.sg-finished .sg-count { background: var(--color-ok); color: #fff; }
+.sg-next { display: inline-flex; align-items: baseline; gap: .45em; min-width: 0; }
+.sg-kicker { color: var(--color-text-faint); }
+.sg-label { font-weight: var(--fw-medium); color: var(--color-text); }
+.sg-hint { margin: .4em 0 0 3.05em; font-size: .89em; line-height: 1.4; color: var(--color-text-muted); }
+.sg-bar { display: flex; gap: .3em; list-style: none; margin: .67em 0 0; padding: 0; }
+.sg-seg { flex: 1; height: .22em; min-height: 3px; border-radius: 2px; background: var(--color-surface-sunken); transition: background-color .3s cubic-bezier(.2, .7, .2, 1); }
+.sg-seg.sg-done { background: var(--color-ok); }
+.sg-seg.sg-current { background: var(--color-ink); }
+/* A step / label / hint that changes cross-fades in (a remount thanks to its key). */
+.sg-swap { animation: sg-swap .22s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes sg-swap { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.sg-busy { position: relative; height: 2px; margin-top: 7px; border-radius: 1px; background: var(--color-surface-sunken); overflow: hidden; }
+.sg-busy::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; background: var(--color-ink); border-radius: 1px; animation: sg-slide 1.4s ease-in-out infinite; }
+@keyframes sg-slide { from { left: -30%; } to { left: 100%; } }
+
+/* The wait before tram 1015 calls: a real progress bar with "n of N verified". */
+.runbar {
+  padding: 11px 14px 13px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-surface);
+  font-size: var(--center-fs); color: var(--color-text);
+  transition: opacity .55s ease; animation: runbar-in .25s ease-out both;
+}
+@keyframes runbar-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.runbar-out { opacity: 0; }
+.runbar-blocked, .runbar-failed { background: var(--color-warn-soft); border-color: color-mix(in srgb, var(--color-warn) 40%, transparent); }
+.runbar-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.runbar-title { flex: 1; min-width: 0; line-height: 1.4; }
+.runbar-title b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.runbar-count { flex: none; font-size: var(--center-fs); color: var(--color-text-muted); }
+.runbar-count b { font-size: 15px; font-weight: var(--fw-medium); color: var(--color-text); }
+.runbar-track { margin-top: 9px; height: 4px; border-radius: 2px; background: var(--color-surface-sunken); overflow: hidden; }
+.runbar-progress .runbar-track { height: 8px; border-radius: 4px; }
+.runbar-fill { display: block; height: 100%; background: var(--color-ink); border-radius: inherit; }
+.runbar-fill { transition: width .12s linear; }
+.runbar-progress .runbar-fill { background: var(--color-ok); transition: width .5s cubic-bezier(.2, .7, .2, 1); }
+.runbar-error { margin-top: 6px; font-size: var(--center-fs-sm); color: var(--color-danger); }
+
+/* The same block inside the Next card: no box, one divider above; it unfolds and folds away softly. */
+.runbar-emb { display: grid; grid-template-rows: 1fr; font-size: var(--center-fs); color: var(--color-text); transition: grid-template-rows .28s cubic-bezier(.2, .7, .2, 1), opacity .28s ease; animation: runbar-emb-in .28s cubic-bezier(.2, .7, .2, 1) both; }
+.runbar-emb-in { min-height: 0; overflow: hidden; margin-top: .67em; padding-top: .6em; border-top: 1px solid var(--color-border); }
+.runbar-emb.runbar-out { grid-template-rows: 0fr; opacity: 0; }
+.runbar-emb .runbar-track { margin-top: .55em; }
+.runbar-emb.runbar-progress .runbar-track { height: 6px; border-radius: 3px; }
+.runbar-emb.runbar-blocked .runbar-emb-in, .runbar-emb.runbar-failed .runbar-emb-in {
+  padding: .55em .7em; border: 0; border-radius: 8px; background: var(--color-warn-soft);
+}
+@keyframes runbar-emb-in { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+
+/* The thread's items (notes, messages, blocks): see ThreadRow in LiveChat. */
+.thread-row { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .runbar, .runbar-emb, .sg-swap { animation: none; }
+  .runbar-emb { transition: none; }
+  .runbar-fill, .runbar-progress .runbar-fill, .sg-seg, .sg-count { transition: none; }
+  .sg-busy::after { animation: none; left: 0; width: 100%; opacity: .35; }
+}
+
+/* The dock: the Ask Senna box. */
+.center-dock { flex: none; padding: 0 0 var(--space-6); }
+.center-dock-inner { display: flex; flex-direction: column; gap: 12px; }
+/* Like Claude: the input is a bit wider than the content above it (about 18 px each side). */
+.center-dock .chatbox { margin: 0 -18px; }
+
+/* ----------------------------------------------------------- Ask Senna box */
+
+.chatbox {
+  display: flex; align-items: flex-end; gap: var(--space-4);
+  min-height: 40px;
+  padding: 6px 9px 6px 13px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  cursor: text;
+}
+.chatbox:focus-within { border-color: var(--color-text-faint); }
+.chatbox-plus, .chatbox-send {
+  flex: none; width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text);
+}
+.chatbox-input {
+  flex: 1; min-width: 0; resize: none;
+  border: 0; outline: none; background: transparent; padding: 3px 0;
+  font: inherit; font-size: var(--center-fs); line-height: 18px; color: var(--color-text);
+  max-height: 200px; overflow-y: auto;
+}
+.chatbox-input::placeholder { color: var(--color-text-faint); }
+.chatbox-send { border: 0; border-radius: 8px; background: none; cursor: pointer; padding: 0; }
+.chatbox-send:hover:not(:disabled) { background: var(--color-surface-sunken); }
+.chatbox-send:disabled { color: var(--color-text-faint); cursor: default; }
+
+@keyframes center-spin { to { transform: rotate(360deg); } }

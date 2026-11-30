@@ -1,0 +1,35 @@
+# Secrets: never commit. Only the *.example templates are tracked.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+railway.env
+*.pem
+*.key
+
+# Dependencies, build outputs, caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+.vite/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.tsbuildinfo
+coverage/
+
+# OS / editor / local tooling
+.DS_Store
+*.log
+.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+
+# Scratch audio
+audio/_compare/
+audio/_raw/
+audio/_controller/

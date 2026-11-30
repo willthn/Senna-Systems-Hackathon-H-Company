@@ -1,0 +1,5 @@
+.DS_Store
+test-results/
+playwright-report/
+design-refs/
+.vite/

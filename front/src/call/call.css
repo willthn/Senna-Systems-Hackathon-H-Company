@@ -1,0 +1,119 @@
+/* Call window (left column) — layout glue around ui/ primitives. */
+
+.call-col { height: 100%; display: flex; flex-direction: column; gap: var(--space-3); min-height: 0; }
+.call-col > .callcard { flex: none; }
+.call-col .feed { flex: 1; min-height: 0; }
+
+/* ------------------------------------------------- ringing focus card */
+
+.call-ringing-actions { display: flex; gap: var(--space-2); }
+.call-answer,
+.call-decline {
+  flex: 1;
+  height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border: none; border-radius: var(--radius-md);
+  font-size: var(--fs-base); font-weight: var(--fw-medium);
+  cursor: pointer; transition: filter .12s ease;
+}
+.call-answer { background: var(--color-call); color: #fff; }
+.call-decline { flex: 0 0 auto; padding: 0 var(--space-5); background: var(--color-ink-raised); color: var(--color-ink-text); }
+.call-answer:hover, .call-decline:hover { filter: brightness(.93); }
+.call-kbd-dark {
+  font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  padding: 1px 6px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, #fff 22%, transparent);
+}
+
+/* ----------------------------------------------------------- radio strip */
+
+.call-strip {
+  flex: none;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  min-height: 40px;
+}
+.call-strip-state {
+  font-size: var(--fs-xs); font-weight: var(--fw-semibold);
+  letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.call-strip-receiving .call-strip-state { color: var(--color-accent); }
+.call-strip-yourturn .call-strip-state { color: var(--color-warn); }
+.call-strip-transmitting .call-strip-state { color: var(--color-danger); }
+.call-strip-senna .call-strip-state { color: var(--color-senna-label); }
+.call-strip-calling .call-strip-state { color: var(--color-text-muted); }
+.call-strip-transmitting { border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border)); background: var(--color-danger-soft); }
+.call-strip-senna .dot { background: var(--color-senna-label); }
+.call-strip-hint {
+  flex: 1; min-width: 0;
+  font-size: var(--fs-sm); color: var(--color-text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.call-strip-keys { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+.call-kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  font-size: 10px; font-weight: var(--fw-medium); color: var(--color-text-muted);
+  border: 1px solid var(--color-border-strong); border-bottom-width: 2px;
+  border-radius: 5px; background: var(--color-surface);
+}
+.call-muted-tag {
+  font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  color: var(--color-danger);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- feed */
+
+.call-feed-head {
+  display: flex; align-items: baseline; gap: var(--space-2);
+  padding: var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--fs-xs); color: var(--color-text-faint);
+}
+.call-feed-head:first-child { padding-top: 0; }
+.call-feed-head-title { font-weight: var(--fw-medium); color: var(--color-text-muted); }
+.call-feed-head-ts { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.call-suggest-row { display: flex; justify-content: flex-end; padding: 3px 0; }
+.call-suggest {
+  max-width: 82%;
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.call-suggest-bubble {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-base); line-height: 1.5;
+  color: var(--color-text-faint);
+}
+.call-suggest-tag {
+  font-size: 10px; color: var(--color-text-faint);
+  margin-top: 2px; padding: 0 var(--space-1);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+
+.call-feed-empty {
+  padding: var(--space-6) var(--space-1);
+  font-size: var(--fs-sm); color: var(--color-text-faint);
+}
+
+/* ---------------------------------------------------------- idle radio */
+
+.call-idle {
+  flex: none;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-ink);
+  color: var(--color-ink-muted);
+}
+.call-idle .ccb { width: 40px; height: 40px; }
+.call-idle-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-ink-text); }
+.call-idle-sub { font-size: var(--fs-xs); color: var(--color-ink-muted); }
+
+.btn-reset { background: none; border: none; padding: 0; cursor: pointer; }

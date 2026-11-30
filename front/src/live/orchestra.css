@@ -1,0 +1,252 @@
+/* The orchestration view in the centre: one block per agent, "What it is doing", and the question card
+   (Yes / No) of the final click. Claude-like: neutral greys, black buttons, small type, no coloured slabs. */
+
+/* One box per agent: a FIXED height (the head), whatever the agent does. Only a click on the box adds the details
+   below it. No entrance animation here (ThreadRow in LiveChat eases new items in), so a re-render never replays one. */
+.ab {
+  --ab-ease: cubic-bezier(.2, .7, .2, 1);
+  border: 1px solid var(--color-border); border-radius: 10px; background: transparent;
+}
+.ab-open { border-color: var(--color-border-strong); background: var(--color-surface); }
+.ab-bad { border-color: #EBC1BC; }
+.ab:hover { border-color: var(--color-border-strong); }
+
+/* Discreet row: 34 px head (36 with the border), a small grey tool label, a 13 px title, a plain-text status. */
+.ab-head { display: flex; align-items: center; gap: 10px; padding-right: 10px; height: 34px; cursor: pointer; border-radius: 9px; }
+.ab-toggle {
+  flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px;
+  padding: 0 6px 0 10px; border: 0; background: none; cursor: pointer; text-align: left;
+  font-size: 13px; color: var(--color-text); border-radius: 9px;
+}
+.ab-toggle:focus-visible { outline: 2px solid var(--color-text); outline-offset: -2px; }
+.ab-toggle .icon, .ab-toggle svg { flex: none; color: var(--color-text-faint); }
+.ab-chev { transition: transform .2s var(--ab-ease); }
+.ab-open .ab-chev { transform: rotate(90deg); }
+.ab-chip { flex: none; min-width: 44px; font-size: 11.5px; color: var(--color-text-faint); letter-spacing: .01em; }
+.ab-goal { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-regular); }
+.ab-side { flex: none; display: flex; align-items: center; gap: 10px; }
+/* The status: plain text (and a tiny spinner). One reserved width, so a new status cross-fades in place (opacity only). */
+.ab-status {
+  display: inline-flex; align-items: center; justify-content: flex-end; height: 20px; min-width: 112px; padding: 0;
+  color: var(--color-text-muted); font-size: 12px; white-space: nowrap;
+}
+.ab-status-in { display: inline-flex; align-items: center; gap: 6px; animation: ab-fade .2s ease-out both; }
+.ab-status .spinner { border-width: 1.5px; }
+.ab-status-idle { color: var(--color-text-faint); }
+.ab-status-work { color: var(--color-text-muted); }
+.ab-status-ok { color: var(--color-ok); }
+.ab-status-warn { color: #8A5A00; }
+.ab-status-bad { color: var(--color-danger); }
+/* The one accent: "Waiting for you" (a small tinted label), only for the validation the bar asks about. */
+.ab-status-wait { color: var(--color-senna-label); font-weight: var(--fw-medium); }
+.ab-status-wait .ab-status-in { padding: 1px 8px; border-radius: 999px; background: #EEF1F8; }
+.ab-link {
+  border: 0; background: none; padding: 4px 2px; cursor: pointer; font-size: 12px; color: var(--color-text-muted);
+  text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px;
+}
+.ab-link:hover:not(:disabled) { color: var(--color-text); }
+.ab-link:disabled { opacity: .5; cursor: default; }
+.ab-retry { font-weight: var(--fw-medium); color: var(--color-text); }
+/* "Stop" only shows on hover or keyboard focus (it stays focusable: opacity, not display). */
+.ab-link-quiet { opacity: 0; transition: opacity .15s var(--ab-ease); }
+.ab:hover .ab-link-quiet, .ab:focus-within .ab-link-quiet, .ab-link-quiet:focus-visible { opacity: 1; }
+
+/* The live line: one small sentence under the title, reserved for the rows that work or wait. It folds away
+   smoothly when the result has been shown (grid rows 1fr -> 0fr), the only height change of a row. */
+.ab-live { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .25s var(--ab-ease), opacity .22s var(--ab-ease); }
+.ab-live-off { grid-template-rows: 0fr; opacity: 0; }
+.ab-live-clip { min-height: 0; overflow: hidden; }
+.ab-live-in { padding: 0 12px 7px 82px; font-size: 11.5px; line-height: 13px; color: var(--color-text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-live-text { display: block; overflow: hidden; text-overflow: ellipsis; animation: ab-fade .22s ease-out both; }
+.ab-live-done { color: var(--color-ok); }
+
+/* The box the black bar above the chat box is asking about: an accent outline (no size change). */
+.ab-selected, .ab-selected:hover { border-color: var(--color-senna-label); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-senna-label) 22%, transparent); background: var(--color-surface); }
+/* Other validations waiting behind it: the same row, a quieter label. */
+.ab-queued .ab-status-wait { color: var(--color-text-muted); font-weight: var(--fw-regular); }
+.ab-queued .ab-status-wait .ab-status-in { background: none; padding: 0; }
+
+.ab-body { display: flex; flex-direction: column; gap: 12px; padding: 2px 14px 14px 32px; }
+.ab-reason { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+
+/* ------------------------------------------------------------ What it is doing */
+
+.ab-doing { display: flex; flex-direction: column; gap: 8px; }
+.ab-doing-title { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-faint); }
+.ab-says { display: flex; flex-direction: column; gap: 4px; }
+.ab-say { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.ab-thought { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.ab-thinking { color: var(--color-text-faint); font-style: italic; }
+.ab-saying { color: var(--color-text); }
+.ab-caret { display: inline-block; width: 6px; height: 1.05em; margin-left: 2px; vertical-align: text-bottom; background: currentColor; opacity: .55; animation: ab-blink 1s steps(2, start) infinite; }
+.ab-raw { font-size: 12px; color: var(--color-text-muted); }
+.ab-raw summary { cursor: pointer; width: fit-content; color: var(--color-text-faint); text-decoration: underline; text-underline-offset: 3px; }
+.ab-raw summary:hover { color: var(--color-text-muted); }
+.ab-raw[open] summary { margin-bottom: 6px; }
+.ab-raw-steps { margin: 4px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--color-text-muted); }
+
+/* ------------------------------------------------------- the orchestration flow */
+
+/* Geometry (all in px): a row is 18 tall, its dot (12) is centred on the row's middle (y 9) and on the spine
+   (x 6, a 2px line). Each segment of the spine runs from its own dot's centre to the NEXT dot's centre
+   (bottom: -9px = the next row's middle), so the line never stops short of a dot or pokes out of one. */
+.or-flow { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 0; }
+.or-node { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-height: 18px; padding: 0 0 10px 22px; font-size: 13px; line-height: 18px; color: var(--color-text); }
+.or-node:last-child { padding-bottom: 0; }
+.or-node::before, .or-you::after { content: ""; position: absolute; left: 5px; top: 9px; bottom: -9px; width: 2px; background: var(--color-border-strong); }
+.or-node:last-child::before, .or-you:last-child::after { display: none; }
+/* the segment that leads to a step still ahead is dashed */
+.or-node:has(+ .or-next)::before, .or-you:has(+ .or-next)::after { background: repeating-linear-gradient(to bottom, var(--color-border-strong) 0 3px, transparent 3px 6px); }
+.or-dot {
+  position: absolute; left: 0; top: 3px; z-index: 1; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+  display: inline-grid; place-items: center; background: var(--color-text); border: 2px solid var(--color-text);
+}
+.or-root .or-dot { background: var(--color-surface); border: 2px solid var(--color-text-faint); }
+.or-root .or-label { color: var(--color-text-muted); }
+.or-now .or-dot { background: var(--color-surface); }
+.or-next .or-dot { background: var(--color-surface); border-color: var(--color-border-strong); }
+.or-next .or-label { color: var(--color-text-faint); }
+.or-now .or-label { font-weight: var(--fw-medium); }
+.or-dot .spinner { position: absolute; inset: -2px; width: 12px !important; height: 12px !important; }
+/* the moments that wait for the regulator hang off the spine on a short branch (a tee at the row's middle);
+   the spine itself keeps going behind them (their ::after) */
+.or-you { margin-left: 18px; }
+.or-you::before { left: -12px; top: 8px; bottom: auto; width: 12px; height: 2px; background: var(--color-border-strong); }
+.or-you:last-child::before { display: block; }
+.or-you::after { left: -13px; }
+.or-you.or-node:has(+ .or-next)::before { background: var(--color-border-strong); }
+.or-you.or-next.or-node::before { background: repeating-linear-gradient(to right, var(--color-border-strong) 0 3px, transparent 3px 6px); }
+.or-you .or-dot { left: 0; background: var(--color-senna-label); border-color: var(--color-senna-label); }
+.or-you.or-now .or-dot { background: var(--color-surface); box-shadow: 0 0 0 3px #E4E8F5; }
+.or-you.or-next .or-dot { background: var(--color-surface); border-color: var(--color-border-strong); }
+.or-you .or-label { color: var(--color-senna-label); }
+.or-you.or-next .or-label { color: var(--color-text-faint); }
+.or-meta { font-size: 12px; color: var(--color-text-faint); }
+
+.or-mini { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.or-mini-dots { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.or-mini-dot { width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; background: var(--color-text-muted); }
+.or-mini-dot.or-root { background: transparent; border: 1.5px dashed var(--color-text-faint); }
+.or-mini-dot.or-now { background: var(--color-surface); border: 1.5px solid var(--color-text); }
+.or-mini-dot.or-next { background: transparent; border: 1.5px solid var(--color-border-strong); }
+.or-mini-dot.or-you.or-done { background: var(--color-senna-label); }
+.or-mini-dot.or-you.or-now { border-color: var(--color-senna-label); }
+.or-mini-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* -------------------------------------------------------------- the question card */
+
+.cc-confirm {
+  position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface-muted);
+  padding: 12px 14px 0; animation: ab-in .3s ease-out both;
+}
+.cc-head { display: flex; align-items: flex-start; gap: 10px; }
+.cc-text { flex: 1; min-width: 0; }
+.cc-question { margin: 0; font-size: 14px; line-height: 1.4; font-weight: var(--fw-medium); color: var(--color-text); } /* max = the action rows' titles (.ab-toggle 14px / medium) */
+.cc-info { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-info b { font-weight: var(--fw-medium); color: var(--color-text); }
+.cc-toggle {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: -2px -4px 0 0; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--color-text-faint); cursor: pointer;
+}
+.cc-toggle:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+.cc-toggle:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+
+.cc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 11px; }
+.cc-actions .btn { min-width: 76px; height: 32px; padding: 0 16px; border-radius: 8px; font-size: 13px; gap: 8px; }
+.cc-actions .cc-yes { background: var(--color-text); border-color: var(--color-text); color: #fff; }
+.cc-actions .cc-yes:hover:not(:disabled) { background: #333; border-color: #333; }
+.cc-actions .cc-no { background: transparent; }
+.cc-key { display: inline-block; padding: 0 5px; border-radius: 4px; font: inherit; font-size: 10.5px; line-height: 1.6; background: rgb(255 255 255 / 20%); color: inherit; opacity: .85; }
+.cc-no .cc-key { background: var(--color-surface-sunken); color: var(--color-text-muted); }
+.cc-note { flex: 1 1 160px; font-size: 12px; line-height: 1.4; color: var(--color-text-faint); font-variant-numeric: tabular-nums; }
+
+/* the countdown: a thin line along the bottom of the card */
+.cc-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-surface-sunken); --bar: var(--color-text-faint); }
+.cc-line span { display: block; height: 100%; background: var(--bar); transition: width .3s linear, background .3s; }
+.cc-line-warn { --bar: var(--color-warn); }
+.cc-line-danger { --bar: var(--color-danger); }
+
+/* Senna validates by itself: a calm "checking" line, the thin line fills over auto_confirm_s, then a green tick. */
+.cc-auto { display: flex; align-items: center; gap: 8px; margin: 12px 0 13px; min-height: 18px; font-size: 12.5px; line-height: 18px; color: var(--color-text-muted); }
+.cc-auto .spinner { flex: none; }
+.cc-auto-done { color: var(--color-ok); font-weight: var(--fw-medium); }
+.cc-auto-ok { flex: none; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--color-ok); color: #fff; }
+.cc-line-auto span { width: 0; background: var(--color-text-faint); animation: cc-fill linear forwards; }
+.cc-line-done { --bar: var(--color-ok); }
+.cc-line-done span { width: 100%; }
+@keyframes cc-fill { to { width: 100%; } }
+
+.cc-details { display: flex; flex-direction: column; gap: 12px; padding: 0 0 14px; margin-top: -2px; border-top: 1px solid var(--color-border); padding-top: 12px; }
+.cc-fields { margin: 0; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
+.cc-field { display: grid; grid-template-columns: minmax(90px, 30%) minmax(0, 1fr); gap: 14px; padding: 5px 12px; border-top: 1px solid var(--color-border); }
+.cc-field:first-child { border-top: 0; }
+.cc-field dt { margin: 0; font-size: 12px; color: var(--color-text-muted); }
+.cc-field dd { margin: 0; font-size: 13px; font-weight: var(--fw-medium); color: var(--color-text); overflow-wrap: anywhere; }
+.cc-about { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--color-text-muted); }
+.cc-note-agent { margin: 0; font-size: 12px; line-height: 1.5; color: var(--color-text-faint); }
+.cc-note-agent span { margin-right: 4px; font-weight: var(--fw-medium); color: var(--color-text-muted); }
+.cc-about b { font-weight: var(--fw-medium); color: var(--color-text); }
+
+/* The Environment "Procedure" step an action card points at (hover / focus on the card): the line only gets a soft
+   tint and a left accent. Nothing is added or resized (the band lives in negative margins and an inset shadow),
+   so the checklist never moves. Lives here, with the hover store, so env.css stays untouched. */
+.envproc-text { min-width: 0; display: flex; flex-direction: column; }
+.envproc-item { margin: 0 -7px; padding-left: 7px; padding-right: 7px; border-radius: 7px; box-shadow: inset 2px 0 0 transparent; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.envproc-item.envproc-hover { background: var(--color-surface-sunken); box-shadow: inset 2px 0 0 var(--color-text); }
+@media (prefers-reduced-motion: reduce) { .envproc-item { transition: none; } }
+
+/* A validation waits further up while the operator reads the history. */
+.ab-pill {
+  position: sticky; bottom: 4px; align-self: center; margin-top: 4px; padding: 8px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--color-text); color: #fff; font-size: 14px; font-weight: var(--fw-medium);
+}
+
+/* ------------------------------------------------------------ transitions (emphasis only) */
+
+/* One easing for the whole round: ease-out, 150-280 ms, opacity / colour / transform. */
+.ab { transition: background-color .2s var(--ab-ease), border-color .2s var(--ab-ease), box-shadow .22s var(--ab-ease); }
+.ab-chip, .ab-status, .ab-status-in { transition: color .2s var(--ab-ease), background-color .2s var(--ab-ease); }
+.cc-confirm, .cc-question, .cc-info { transition: background-color .2s cubic-bezier(.2, .7, .2, 1), color .2s cubic-bezier(.2, .7, .2, 1), border-color .2s cubic-bezier(.2, .7, .2, 1); }
+.cc-actions .cc-yes { transition: background-color .2s cubic-bezier(.2, .7, .2, 1), border-color .2s cubic-bezier(.2, .7, .2, 1); }
+
+/* A box that has just been validated: a soft ring that fades (box-shadow only, nothing moves). */
+.ab-just { animation: ab-ring .9s var(--ab-ease) both; }
+
+/* ------------------------------------------------------------ smooth open / close of details */
+
+.collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .24s cubic-bezier(.2, .7, .2, 1), opacity .2s cubic-bezier(.2, .7, .2, 1); }
+.collapse-open { grid-template-rows: 1fr; opacity: 1; }
+.collapse-in { min-height: 0; overflow: hidden; }
+
+/* The schematic: its nodes come in one after the other (the delay grows with the node's index, capped). */
+.or-node { animation: or-in .22s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
+.or-dot { transition: background-color .2s cubic-bezier(.2, .7, .2, 1), border-color .2s cubic-bezier(.2, .7, .2, 1); }
+.or-label { transition: color .2s cubic-bezier(.2, .7, .2, 1); }
+.cc-auto-ok { animation: ab-pop .28s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* The checklist tick in the Environment column: the fill fades in, the check scales in gently. */
+.envproc-box { transition: background-color .2s cubic-bezier(.2, .7, .2, 1), border-color .2s cubic-bezier(.2, .7, .2, 1); }
+.envproc-box svg { animation: ab-tick .26s cubic-bezier(.2, .7, .2, 1) both; }
+.envproc-label { transition: color .2s cubic-bezier(.2, .7, .2, 1); }
+
+/* The chip that flies from the Yes button to the tool's tab (toolFlight.ts): two nested elements, x and y animated apart. */
+.tflight { position: fixed; z-index: 300; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.tflight-chip {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px;
+  background: var(--color-text); color: #fff; font-size: 11.5px; line-height: 1.3; font-weight: var(--fw-medium); white-space: nowrap;
+  box-shadow: 0 4px 14px rgb(23 23 23 / 22%); opacity: 0; will-change: transform, opacity;
+}
+@keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ab-blink { to { visibility: hidden; } }
+@keyframes ab-pop { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+@keyframes ab-tick { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes ab-ring { 0% { box-shadow: 0 0 0 0 rgb(46 125 80 / 28%); } 100% { box-shadow: 0 0 0 7px rgb(46 125 80 / 0%); } }
+@keyframes or-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cc-confirm, .ab-just, .ab-status-in, .ab-live-text, .or-node, .cc-auto-ok, .envproc-box svg { animation: none; }
+  .ab, .ab-live, .ab-chev, .ab-chip, .ab-status, .ab-status-in, .ab-link-quiet, .cc-confirm, .cc-question, .cc-info, .cc-yes, .collapse, .or-dot, .or-label, .envproc-box, .envproc-label { transition: none !important; }
+  .ab-caret { animation: none; }
+  .cc-line span { transition: none; }
+  .cc-line-auto span { animation: none; width: 100%; }
+}

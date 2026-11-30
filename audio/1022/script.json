@@ -1,0 +1,54 @@
+{
+  "id": "call_1022",
+  "direction": "inbound",
+  "caller": "Julien MARCHAND",
+  "role": "driver",
+  "vehicle": "1022",
+  "service": "T209",
+  "stop": "Drapeau",
+  "trigger": "saeiv.etape == panne_1022",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "driver",
+      "audio": "/audio/1022/01.mp3",
+      "text": "Control, this is tram 1022, service T209."
+    },
+    {
+      "index": 1,
+      "speaker": "controller",
+      "audio": null,
+      "text": "1022, Control, go ahead."
+    },
+    {
+      "index": 2,
+      "speaker": "driver",
+      "audio": "/audio/1022/02.mp3",
+      "text": "I've lost traction just after République, heading to Valmy. I'm stuck between République and Drapeau with about 80 passengers on board."
+    },
+    {
+      "index": 3,
+      "speaker": "controller",
+      "audio": null,
+      "text": "Copy. Any injuries? Doors?"
+    },
+    {
+      "index": 4,
+      "speaker": "driver",
+      "audio": "/audio/1022/03.mp3",
+      "text": "No injuries, doors closed, passengers are calm. I tried a reset, it won't restart."
+    },
+    {
+      "index": 5,
+      "speaker": "controller",
+      "audio": null,
+      "text": "Copy. Stay on board, keep the doors closed, make an announcement. I'm sending someone, I'll call you back."
+    },
+    {
+      "index": 6,
+      "speaker": "driver",
+      "audio": "/audio/1022/04.mp3",
+      "text": "Copy Control, staying on board."
+    }
+  ]
+}

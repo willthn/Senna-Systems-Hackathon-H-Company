@@ -1,0 +1,260 @@
+/* Cards of the cockpit (presentational components in ui/). Tokens only: 3 font sizes, tight radii. */
+
+/* ---------------------------------------------------------------- IncidentCard */
+.incident {
+  padding: 0;
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.incident-head { display: flex; align-items: center; gap: var(--space-2); }
+.incident-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); flex: 1; min-width: 0; }
+.incident-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.incident-chip { color: var(--color-text); }
+.incident-sep { color: var(--color-text-faint); }
+.incident-summary {
+  margin: 0; font-size: var(--fs-base); line-height: 1.5; color: var(--color-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.incident-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
+  padding: 0; border: none; background: none; cursor: pointer;
+  font-size: var(--fs-sm); color: var(--color-text-muted); text-decoration: none;
+}
+.incident-link:hover { color: var(--color-text); text-decoration: underline; }
+
+/* ------------------------------------------------------- ProcedureProposalCard */
+.proposal {
+  padding: 0;
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.proposal-head { display: flex; align-items: center; gap: var(--space-2); }
+.proposal-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); flex: 1; min-width: 0; }
+.proposal-summary { margin: 0; font-size: var(--fs-base); line-height: 1.5; color: var(--color-text-muted); }
+.proposal-why { display: flex; align-items: baseline; gap: var(--space-3); }
+.proposal-why-label { flex: none; font-size: var(--fs-sm); color: var(--color-text-faint); }
+.proposal-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.proposal-pill {
+  padding: 2px 10px; border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken); color: var(--color-text);
+  font-size: var(--fs-sm);
+}
+.proposal-footer { display: flex; gap: var(--space-2); }
+.proposal-line {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-base); color: var(--color-text-muted);
+}
+.proposal-line strong { color: var(--color-text); }
+
+/* ----------------------------------------------------------- ProcedureChecklist */
+.pcl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pcl-item { display: flex; gap: var(--space-2); padding: 2px 0; }
+.pcl-box {
+  flex: none; width: 10px; height: 10px; margin-top: 3px; padding: 0;
+  border: 1.5px solid var(--color-border-strong); border-radius: 2px;
+  background: var(--color-surface); cursor: default;
+}
+button.pcl-box:not(:disabled) { cursor: pointer; }
+button.pcl-box:not(:disabled):hover { border-color: var(--color-text-faint); }
+.pcl-doing .pcl-box { background: var(--color-surface); border-color: var(--color-text); }
+.pcl-state { font-size: var(--fs-sm); color: var(--color-text-faint); }
+.pcl-done .pcl-box { background: var(--color-text-faint); border-color: var(--color-text-faint); }
+.pcl-verified .pcl-box { background: var(--color-text-faint); border-color: var(--color-text-faint); }
+.pcl-main { min-width: 0; flex: 1; }
+.pcl-line { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.pcl-label { font-size: var(--fs-base); color: var(--color-text); line-height: 1.5; }
+.pcl-todo .pcl-label { color: var(--color-text-muted); }
+.pcl-done .pcl-label, .pcl-verified .pcl-label { color: var(--color-text-faint); text-decoration: line-through; }
+.pcl-action { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.pcl-target { color: var(--color-text-faint); }
+
+/* ------------------------------------------------------- ReplacementRoutesCard */
+.routes {
+  padding: 0;
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.routes-head { display: flex; align-items: center; gap: var(--space-2); }
+.routes-title { font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--color-text); flex: 1; min-width: 0; }
+.routes-status { font-size: var(--fs-sm); color: var(--color-text-faint); }
+.routes-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.routes-row { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); row-gap: 2px; align-items: baseline; }
+.routes-line { grid-row: span 2; align-self: start; }
+.routes-stops { font-size: var(--fs-base); color: var(--color-text); }
+.routes-advice { font-size: var(--fs-sm); color: var(--color-text-muted); line-height: 1.45; }
+.routes-message {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3); border-radius: var(--radius-md);
+  background: var(--color-surface-muted); border: 1px solid var(--color-border);
+}
+.routes-message-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-base); }
+.routes-message-label { font-size: var(--fs-xs); color: var(--color-text-faint); }
+.routes-sources { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.routes-source {
+  padding: 2px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); color: var(--color-text-muted); text-decoration: none;
+}
+.routes-source:hover { border-color: var(--color-border-strong); color: var(--color-text); }
+.routes-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
+.skeleton {
+  display: block; height: 12px; border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-surface-sunken) 25%, var(--color-border) 50%, var(--color-surface-sunken) 75%);
+  background-size: 200% 100%; animation: skeleton-sweep 1.4s linear infinite;
+}
+@keyframes skeleton-sweep { to { background-position: -200% 0; } }
+
+/* --------------------------------------------------- DriverQuestionsChecklist */
+.dq { display: flex; flex-direction: column; gap: var(--space-2); }
+.dq-head { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.dq-count { color: var(--color-text-faint); }
+.dq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.dq-item { display: flex; align-items: baseline; gap: var(--space-2); padding: 2px var(--space-2); border-radius: var(--radius-md); font-size: var(--fs-base); }
+.dq-box {
+  flex: none; width: 10px; height: 10px; align-self: center;
+  border: 1.5px solid var(--color-border-strong); border-radius: 2px;
+}
+.dq-done .dq-box { background: var(--color-text-faint); border-color: var(--color-text-faint); }
+.dq-done .dq-question { color: var(--color-text-faint); }
+.dq-open .dq-question { color: var(--color-text); }
+.dq-answer { margin-left: auto; padding-left: var(--space-3); color: var(--color-text); text-align: right; font-size: var(--fs-sm); white-space: nowrap; }
+.dq-question { min-width: 0; }
+.dq-next { background: var(--color-surface-sunken); }
+.dq-next .dq-box { background: var(--color-text); border-color: var(--color-text); }
+
+/* ------------------------------------------------------------ SafetyAlertMessage */
+.alertmsg {
+  border: 1px solid color-mix(in srgb, var(--color-danger) 35%, transparent);
+  border-radius: var(--radius-lg); background: var(--color-danger-soft);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: var(--space-1);
+}
+.alertmsg-head { display: flex; align-items: center; gap: 6px; color: var(--color-danger); font-size: var(--fs-sm); }
+.alertmsg-time { margin-left: auto; color: var(--color-text-muted); }
+.alertmsg-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); }
+.alertmsg-order { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); font-size: var(--fs-base); color: var(--color-text); }
+.alertmsg-label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.alertmsg-why { margin: 0; font-size: var(--fs-base); line-height: 1.5; color: var(--color-text); }
+.alertmsg-positions {
+  list-style: none; margin: var(--space-1) 0 0; padding: var(--space-2) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-danger) 20%, transparent);
+  display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); color: var(--color-text-muted);
+}
+.alertmsg-positions li { display: flex; gap: var(--space-2); }
+.alertmsg-tram { color: var(--color-text); min-width: 80px; }
+
+/* ------------------------------------------------------------ BlockClearedMessage */
+.clearedmsg {
+  border: 1px solid color-mix(in srgb, var(--color-ok) 35%, transparent);
+  border-radius: var(--radius-lg); background: var(--color-ok-soft);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: var(--space-1);
+}
+.clearedmsg-head { display: flex; align-items: baseline; gap: var(--space-2); color: var(--color-ok); }
+.clearedmsg-title { font-size: var(--fs-base); color: var(--color-text); flex: 1; }
+.clearedmsg-time { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.clearedmsg-text { margin: 0; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.clearedmsg-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
+  padding: 0; border: none; background: none; cursor: pointer;
+  font-size: var(--fs-sm); color: var(--color-text);
+}
+.clearedmsg-link:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------- AskSennaBox / AnswerMessage */
+.ask { display: flex; flex-direction: column; gap: var(--space-2); }
+.ask-status { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); font-size: var(--fs-sm); color: var(--color-text-faint); min-height: 18px; }
+.ask-fail { color: var(--color-danger); }
+.ask-thinking .composer { opacity: .7; }
+.answer { display: flex; flex-direction: column; gap: 4px; }
+.answer-wait { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-base); color: var(--color-text-muted); }
+.answer-ref {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2);
+  margin-top: var(--space-1); padding: 2px 10px; border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken); font-size: var(--fs-sm); color: var(--color-text);
+}
+.answer-ref-label { color: var(--color-text-faint); }
+.answer-fail { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-base); color: var(--color-danger); }
+
+/* ---------------------------------------------------------- IncidentClosureCard */
+.closure {
+  padding: 0;
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.closure-head { display: flex; align-items: center; justify-content: space-between; }
+.closure-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); }
+.closure-count { font-size: var(--fs-sm); color: var(--color-text-faint); }
+.closure-conditions { display: flex; flex-direction: column; }
+.closure-conditions .checkitem:disabled { opacity: 1; }
+.closure-field { display: flex; flex-direction: column; gap: 4px; }
+.closure-label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.closure-input {
+  width: 100%; padding: 4px var(--space-2);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+  background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-size: var(--fs-base); outline: none; resize: vertical;
+}
+.closure-input:focus { border-color: var(--color-text-faint); }
+.closure-input:disabled { background: var(--color-surface-muted); color: var(--color-text-muted); }
+.closure-time { width: 90px; }
+.closure-footer { display: flex; align-items: center; gap: var(--space-3); }
+.closure-hint { font-size: var(--fs-sm); color: var(--color-text-faint); }
+.closure-hint-warn { color: var(--color-warn); }
+
+/* -------------------------------------------------------------------- RecapCard */
+.recapc {
+  padding: 0;
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.recapc-head { display: flex; align-items: center; gap: var(--space-2); }
+.recapc-title { font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); }
+.recapc-stats { display: flex; gap: var(--space-8); }
+.recapc-value { font-size: var(--fs-lg); color: var(--color-text); }
+.recapc-of { font-size: var(--fs-sm); color: var(--color-text-faint); }
+.recapc-label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.recapc-close {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.recapc-resumed { font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--color-text); }
+.recapc-note { margin: 2px 0 0; font-size: var(--fs-base); color: var(--color-text); white-space: pre-wrap; }
+.recapc-caught {
+  display: flex; gap: var(--space-2); align-items: flex-start;
+  padding: var(--space-3); border-radius: var(--radius-md);
+  background: var(--color-danger-soft); color: var(--color-danger);
+}
+.recapc-caught-title { font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--color-text); }
+.recapc-caught-text { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.recapc-tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.recapc-tl li { display: flex; gap: var(--space-3); }
+.recapc-ts { flex: none; width: 36px; color: var(--color-text-faint); }
+.recapc-more { align-self: flex-start; padding: 0; border: none; background: none; cursor: pointer; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.recapc-more:hover { color: var(--color-text); text-decoration: underline; }
+.recapc-download { align-self: flex-start; text-decoration: none; }
+
+/* ----------------------------------------------- ActionProposalCard / List */
+.apl { display: flex; flex-direction: column; gap: var(--space-2); }
+.apl-head { display: flex; align-items: center; justify-content: space-between; }
+.apl-title { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.apl-count { color: var(--color-text-faint); margin-left: 4px; }
+.apc-edit { display: flex; flex-direction: column; gap: var(--space-2); }
+.apc-edit-row { display: flex; flex-direction: column; gap: 2px; }
+.apc-input {
+  padding: 3px var(--space-2); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+  background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--fs-base); outline: none;
+}
+.apc-input:focus { border-color: var(--color-text-faint); }
+.apc-instruction { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.apc-instruction summary { cursor: pointer; }
+.apc-instruction p { margin: var(--space-1) 0 0; line-height: 1.45; }
+
+/* ----------------------------------------------------------------- AgentRunCard */
+.ar-bar { height: 3px; border-radius: 2px; background: var(--color-surface-sunken); overflow: hidden; margin-bottom: var(--space-2); }
+.ar-bar-fill { display: block; height: 100%; background: var(--color-text); transition: width .4s linear; }
+.ar-bar-late .ar-bar-fill { background: var(--color-warn); }
+.ar-bar-over .ar-bar-fill { background: var(--color-danger); }
+.ar-note { font-size: var(--fs-sm); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.ar-note-danger { color: var(--color-danger); }
+.ar-confirm { margin-top: var(--space-2); border: none; box-shadow: none; padding: 0; background: transparent; }
+
+/* gallery helpers */
+.gallery-card-sub { display: flex; flex-direction: column; gap: var(--space-2); }
+.gallery-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.apc-more { align-self: flex-start; margin-top: var(--space-1); padding: 0; border: none; background: none; cursor: pointer; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.apc-more:hover { color: var(--color-text); text-decoration: underline; }

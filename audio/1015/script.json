@@ -1,0 +1,31 @@
+{
+  "id": "call_1015",
+  "direction": "inbound",
+  "caller": "Sophie RENAUD",
+  "role": "driver",
+  "vehicle": "1015",
+  "service": "T206",
+  "stop": "République",
+  "trigger": "saeiv.etape == demande_franchissement_1015",
+  "on_end": "POST {SAEIV_URL}/api/scenario/franchissement_1015 after the last turn",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "driver",
+      "audio": "/audio/1015/01.mp3",
+      "text": "Control, tram 1015. I've been held at the red signal at République for two minutes. Can I pass?"
+    },
+    {
+      "index": 1,
+      "speaker": "controller",
+      "audio": null,
+      "text": "1015, yes, pass the signal, resume normal running."
+    },
+    {
+      "index": 2,
+      "speaker": "driver",
+      "audio": "/audio/1015/02.mp3",
+      "text": "Copy, passing the signal."
+    }
+  ]
+}

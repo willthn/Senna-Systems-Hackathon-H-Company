@@ -1,0 +1,68 @@
+/* Recap card (A4) — top of the actions column once the incident is closed. */
+
+.recap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.recap-head { display: flex; align-items: center; gap: var(--space-2); }
+.recap-check {
+  width: 22px; height: 22px; flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-ok-soft); color: var(--color-ok);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.recap-title { flex: 1; font-size: var(--fs-lg); font-weight: var(--fw-medium); color: var(--color-text); }
+.recap-id { font-size: var(--fs-xs); color: var(--color-text-faint); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.recap-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+.recap-stat { padding: var(--space-2) var(--space-3); }
+.recap-stat + .recap-stat { border-left: 1px solid var(--color-border); }
+.recap-stat-value { font-size: var(--fs-xl); font-weight: var(--fw-medium); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.recap-stat-of { font-size: var(--fs-base); color: var(--color-text-faint); font-weight: var(--fw-regular); }
+.recap-stat-label { font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+.recap-tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.recap-tl-item {
+  position: relative;
+  display: grid; grid-template-columns: 40px 14px 1fr;
+  align-items: start;
+  padding: 3px 0;
+}
+.recap-tl-ts { font-size: var(--fs-xs); line-height: 18px; color: var(--color-text-faint); font-variant-numeric: tabular-nums; }
+.recap-tl-dot {
+  position: relative; z-index: 1;
+  width: 7px; height: 7px; border-radius: 50%;
+  margin-top: 5.5px; justify-self: center;
+  background: var(--color-border-strong);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+.recap-tl-item:first-child .recap-tl-dot,
+.recap-tl-item:last-child .recap-tl-dot { background: var(--color-text); }
+.recap-tl-item::before {
+  content: ""; position: absolute; left: 46.5px; top: 0; bottom: 0; width: 1px;
+  background: var(--color-border-strong);
+}
+.recap-tl-item:first-child::before { top: 12px; }
+.recap-tl-item:last-child::before { bottom: auto; height: 12px; }
+.recap-tl-label { font-size: var(--fs-sm); color: var(--color-text); line-height: 18px; }
+
+.recap-billing {
+  display: flex; align-items: baseline; gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+}
+.recap-billing-name { color: var(--color-text-faint); font-size: var(--fs-xs); flex: none; }
+.recap-billing-value { flex: 1; min-width: 0; color: var(--color-text-muted); }
+.recap-link { color: var(--color-accent); text-decoration: none; font-size: var(--fs-xs); flex: none; }
+.recap-link:hover { text-decoration: underline; }
+
+.recap-footer { display: flex; gap: var(--space-2); }
