@@ -178,8 +178,9 @@ Each tool has a short **knowledge sheet** (about 400 words) given to its agent a
 The cockpit talks to one FastAPI back through a WebSocket (events) and a small HTTP API (commands). The back **reads** the three tools through their state endpoint and lets H agents **act** on them through their screens.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "DM Sans, system-ui, sans-serif", "fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#FFFFFF", "primaryBorderColor": "#6E6E69", "lineColor": "#8A8A85", "clusterBkg": "transparent", "clusterBorder": "#8A8A85", "titleColor": "#8A8A85", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#181818", "primaryBorderColor": "#6E6E69", "lineColor": "#777772", "clusterBkg": "transparent", "clusterBorder": "#777772", "titleColor": "#777772", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
 flowchart LR
+  classDef default fill:#181818,color:#FFFFFF,stroke:#6E6E69
   cockpit["Cockpit<br/>React + Vite<br/>(regulator's browser)"]
 
   subgraph back["FastAPI back, one Docker image on Railway"]
@@ -220,10 +221,10 @@ flowchart LR
 ### A full incident, from the 1022 call to the closing report
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "DM Sans, system-ui, sans-serif", "fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#FFFFFF", "actorBkg": "#181818", "actorTextColor": "#FFFFFF", "actorBorder": "#6E6E69", "actorLineColor": "#8A8A85", "signalColor": "#8A8A85", "signalTextColor": "#8A8A85", "labelBoxBkgColor": "#181818", "labelBoxBorderColor": "#6E6E69", "labelTextColor": "#FFFFFF", "loopTextColor": "#8A8A85", "noteBkgColor": "#F7F7F7", "noteTextColor": "#181818", "noteBorderColor": "#E5E7EB", "sequenceNumberColor": "#FFFFFF"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#FFFFFF", "actorBkg": "#181818", "actorTextColor": "#FFFFFF", "actorBorder": "#6E6E69", "actorLineColor": "#777772", "signalColor": "#777772", "signalTextColor": "#777772", "labelBoxBkgColor": "#181818", "labelBoxBorderColor": "#6E6E69", "labelTextColor": "#FFFFFF", "loopTextColor": "#777772", "noteBkgColor": "#F7F7F7", "noteTextColor": "#181818", "noteBorderColor": "#E5E7EB", "sequenceNumberColor": "#FFFFFF"}}}%%
 sequenceDiagram
   autonumber
-  actor R as Regulator
+  participant R as Regulator
   participant C as Cockpit
   participant B as Back (bus)
   participant L as Claude
@@ -268,8 +269,9 @@ sequenceDiagram
 Everything the cockpit shows is an **event** on one in-process bus; everything the regulator does is a **command**. The shapes of both live in [`contrat/`](contrat) (the contract), shared by the back (Pydantic) and the front (TypeScript), and a script checks that the recorded demo scenario still matches them.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "DM Sans, system-ui, sans-serif", "fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#FFFFFF", "primaryBorderColor": "#6E6E69", "lineColor": "#8A8A85", "clusterBkg": "transparent", "clusterBorder": "#8A8A85", "titleColor": "#8A8A85", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#181818", "primaryBorderColor": "#6E6E69", "lineColor": "#777772", "clusterBkg": "transparent", "clusterBorder": "#777772", "titleColor": "#777772", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
 flowchart LR
+  classDef default fill:#181818,color:#FFFFFF,stroke:#6E6E69
   mods["Observers · Call engine · Brain<br/>Agent executor · Safety rule"]
   bus(("Bus<br/>state + chronology"))
   cockpit["Cockpit<br/>store and screens"]
