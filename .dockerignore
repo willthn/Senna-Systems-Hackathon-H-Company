@@ -1,0 +1,21 @@
+# Keep secrets, caches and everything the image does not need out of the build context.
+.git
+.claude
+.worktrees
+**/.env
+**/.env.*
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+front/dist
+front/design-shots
+front/tools
+back/tests
+back/app/**/tests
+docs
+/README.md
+/PLAN.md
+/AGENTS.md
+/CLAUDE.md

@@ -1,0 +1,24 @@
+{
+  "id": "call_mercier",
+  "direction": "outbound",
+  "caller": "David MERCIER",
+  "role": "supervisor",
+  "vehicle": "1022",
+  "service": "T209",
+  "stop": "Drapeau",
+  "trigger": "approved action: call the field supervisor",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "senna",
+      "audio": "/audio/mercier/01.mp3",
+      "text": "David, Control. Tram 1022 has lost traction between République and Drapeau, 80 passengers, no injuries. Can you go on site?"
+    },
+    {
+      "index": 1,
+      "speaker": "supervisor",
+      "audio": "/audio/mercier/02.mp3",
+      "text": "Copy, leaving Darcy now, I'll be there in ten minutes."
+    }
+  ]
+}

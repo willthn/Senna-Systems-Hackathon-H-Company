@@ -1,0 +1,83 @@
+/* Actions column (A4) — mirrors .mock-col-right of /?mock=1. */
+
+.a4-col {
+  display: flex; flex-direction: column;
+  min-height: 0; height: 100%;
+  overflow-y: auto;
+  padding-left: var(--space-5);
+  padding-bottom: 72px; /* clear the floating demo bar / commands button */
+  border-left: 1px solid var(--color-border);
+}
+
+/* Take back control strip */
+.a4-control {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.a4-control-text { flex: 1; min-width: 0; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.a4-control-count { font-weight: var(--fw-medium); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.a4-control-awaiting { color: var(--color-warn); }
+
+.a4-empty { font-size: var(--fs-sm); color: var(--color-text-faint); padding: var(--space-2) 0; }
+
+/* Done / stopped rows: keep the card rhythm of the mock */
+.a4-col .row { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.a4-col .row + .row { margin-top: 0; }
+.a4-target-chip {
+  font-size: var(--fs-xs); color: var(--color-text-faint);
+  text-transform: uppercase; letter-spacing: .03em;
+}
+
+/* Steps */
+.a4-steps { display: flex; flex-direction: column; }
+.a4-steps-toggle {
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: inherit; align-self: flex-start;
+}
+.a4-steps-toggle:hover { color: var(--color-text); }
+
+.a4-note { font-size: var(--fs-sm); color: var(--color-text-muted); padding: 2px 0; }
+.a4-note-danger { color: var(--color-danger); margin-bottom: var(--space-1); }
+
+/* Fields */
+.a4-fields { display: flex; flex-direction: column; gap: var(--space-2); }
+.a4-fields .keyvalue { margin: 0; }
+.a4-fields .kv-val { margin: 0; }
+.a4-longfield { display: flex; flex-direction: column; gap: 2px; }
+.a4-longfield-text {
+  font-size: var(--fs-sm); line-height: 1.45; color: var(--color-text);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-muted);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.confirm-box .a4-longfield-text { background: var(--color-surface); }
+.a4-more {
+  align-self: flex-start;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font-family: inherit; font-size: var(--fs-xs); color: var(--color-accent);
+}
+.a4-more:hover { text-decoration: underline; }
+
+/* Inline editing */
+.a4-edit { display: flex; flex-direction: column; gap: var(--space-2); }
+.a4-edit-row { display: flex; flex-direction: column; gap: 3px; }
+.a4-input {
+  font-family: inherit; font-size: var(--fs-sm); color: var(--color-text);
+  padding: 6px var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.a4-input:focus { outline: 2px solid var(--color-accent); outline-offset: -1px; border-color: transparent; }
+.a4-textarea { resize: vertical; line-height: 1.45; }
+.a4-instruction summary { font-size: var(--fs-xs); color: var(--color-text-faint); cursor: pointer; }
+.a4-instruction p { margin: var(--space-1) 0 0; font-size: var(--fs-xs); line-height: 1.5; color: var(--color-text-muted); }
+
+/* Confirmation */
+.a4-confirm-summary { font-size: var(--fs-sm); color: var(--color-text-muted); line-height: 1.45; }
+.a4-confirm-buttons { margin-top: 0; align-items: center; }
+.a4-spacer { flex: 1; }

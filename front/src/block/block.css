@@ -1,0 +1,5 @@
+/* Block banner (A4) — wraps ui/Banner, full width under the top bar. */
+
+.block-banner { flex: none; }
+.block-banner .banner-action .btn:disabled { opacity: .85; }
+.block-banner .banner-action .btn .spinner { border-color: currentColor; border-right-color: transparent; }

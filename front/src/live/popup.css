@@ -1,0 +1,164 @@
+/* The context approval bar (above the chat box), the plan card (a message in the thread) and the card that
+   flies into the Environment column. The bar is black (white text, green Confirm) and tall enough to feel
+   important; its type and button sizes are the same as the validation cards (orchestra.css .cc-*). Nothing here
+   goes above 14 px. The plan card is a light card. */
+
+/* Shared motion: 150-280 ms, ease-out, opacity / transform only. */
+.sp-slot, .plan-card, .flyer, .sp-card, .pmenu-list { --sp-ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* The bar rises from below and fades in (the popup appears). */
+.sp-slot { animation: sp-rise .22s var(--sp-ease) backwards; }
+.sp-card {
+  position: relative; flex: none;
+  /* As wide as the chat box under it (it sticks out 18 px each side of the thread). */
+  margin: 0 -18px;
+  padding: 16px 18px 16px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 14px;
+  /* Black bar: the cockpit's near-black, white text. Type sizes are the same as before. */
+  background: var(--color-text); color: #fff;
+  border: 1px solid #2e2e2e; border-radius: 12px;
+  box-shadow: 0 10px 32px rgb(23 23 23 / 28%);
+}
+.sp-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sp-eyebrow { font-size: 11px; line-height: 1.2; text-transform: uppercase; letter-spacing: .06em; color: rgb(255 255 255 / 56%); }
+.sp-ref { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / 70%); }
+.sp-chip { flex: none; padding: 1px 8px; border-radius: 999px; background: rgb(255 255 255 / 16%); color: #fff; font-size: 12px; font-weight: var(--fw-medium); letter-spacing: .01em; }
+.sp-ref-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-ref-count { flex: none; margin-left: auto; font-size: 11.5px; color: rgb(255 255 255 / 50%); font-variant-numeric: tabular-nums; }
+.sp-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sp-card .sp-title { margin: 0; min-width: 0; color: #fff; font-size: 14px; line-height: 1.35; font-weight: var(--fw-medium); }
+.sp-pill {
+  flex: none; padding: 1px 8px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 20%);
+  background: rgb(255 255 255 / 12%); color: rgb(255 255 255 / 82%); font-size: 12px; line-height: 1.5; font-weight: var(--fw-medium);
+}
+
+/* Buttons on their own row under the title. Same size as the Yes / No of the validation cards: 32 px, 8 px radius,
+   13 px. Confirm is the success green, Decline an outline readable on black, then the dropdown. */
+.sp-actions { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sp-card .sp-actions .btn {
+  min-width: 76px; height: 32px; padding: 0 16px; border-radius: 8px; font-size: 13px; gap: 8px;
+  transition: background-color .15s var(--sp-ease), border-color .15s var(--sp-ease), color .15s var(--sp-ease), transform .15s var(--sp-ease);
+}
+.sp-card .sp-actions .btn:active:not(:disabled) { transform: scale(.97); }
+.sp-card .sp-actions .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sp-card .sp-actions .sp-accept { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.sp-card .sp-actions .sp-accept:hover:not(:disabled) { background: #24a05b; border-color: #24a05b; }
+.sp-card .sp-actions .sp-refuse { background: transparent; border-color: rgb(255 255 255 / 38%); color: #fff; }
+.sp-card .sp-actions .sp-refuse:hover:not(:disabled) { background: rgb(255 255 255 / 12%); border-color: rgb(255 255 255 / 62%); }
+.sp-menu { flex: none; }
+
+/* The validation question uses the same bar (ValidationBar): one line of information, the key hints, the countdown. */
+.sp-valid { overflow: hidden; }
+.sp-card .sp-info { margin: 0; font-size: 12.5px; line-height: 1.4; color: rgb(255 255 255 / 62%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-key { display: inline-block; padding: 0 5px; border-radius: 4px; font: inherit; font-size: 10.5px; line-height: 1.6; background: rgb(255 255 255 / 22%); color: inherit; opacity: .9; }
+.sp-note { flex: 1 1 160px; font-size: 12px; line-height: 1.4; color: rgb(255 255 255 / 50%); font-variant-numeric: tabular-nums; }
+/* the countdown: a thin line along the bottom of the bar */
+.sp-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / 12%); --bar: rgb(255 255 255 / 45%); }
+.sp-line span { display: block; height: 100%; background: var(--bar); transition: width .3s linear, background-color .3s; }
+.sp-line-warn { --bar: var(--color-warn); }
+.sp-line-danger { --bar: var(--color-danger); }
+
+/* The information bar (InfoBar): same dark card, no buttons. Row layout: icon, text, ×. */
+.sp-infobar { flex-direction: row; align-items: center; gap: 12px; margin: 0; padding: 12px 18px; box-shadow: none; }
+.sp-infobar .sp-text { flex: 1; }
+.sp-infobar .sp-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-info-icon { position: relative; flex: none; width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 12%); color: #fff; }
+.sp-info-icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 55%); opacity: 0; animation: sp-pulse 1.6s cubic-bezier(.2, .7, .2, 1) infinite; }
+.sp-info-icon svg { animation: sp-ring 1.6s ease-in-out infinite; transform-origin: 50% 50%; }
+.sp-info-x { flex: none; align-self: flex-start; width: 20px; height: 20px; margin: -4px -8px 0 0; padding: 0; display: inline-grid; place-items: center; border: 0; border-radius: 6px; background: none; color: rgb(255 255 255 / 55%); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.sp-info-x:hover { background: rgb(255 255 255 / 14%); color: #fff; }
+.sp-info-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+/* The slot costs nothing while empty: it cancels the dock's 12 px gap, and its content brings the gap back as padding. */
+.info-slot { margin: 0 -18px -12px; } /* as wide as the chat box, like the other bars (the slot clips its content) */
+.info-pad { padding-bottom: 12px; }
+@keyframes sp-pulse { 0% { opacity: .7; transform: scale(.9); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes sp-ring { 0%, 55%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
+
+/* The frozen copy that flies away: same look, the buttons fade out right at take-off (and stay as they were, not greyed). */
+.sp-frozen { box-shadow: none; }
+.sp-frozen .sp-actions { pointer-events: none; animation: sp-fade-out .2s var(--sp-ease) forwards; }
+.sp-frozen .sp-actions .btn:disabled { opacity: 1; }
+
+/* "Other procedure" dropdown: a quiet text button next to the two buttons, opens upwards as a normal light popover. */
+.pmenu { position: relative; }
+.pmenu-btn {
+  height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--color-text-muted); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 13px;
+  transition: background-color .15s var(--sp-ease, ease-out), color .15s var(--sp-ease, ease-out);
+}
+.pmenu-btn svg { transition: transform .18s var(--sp-ease, ease-out); }
+.pmenu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pmenu-btn:hover:not(:disabled), .pmenu-btn[aria-expanded="true"] { background: var(--color-surface-sunken); color: var(--color-text); }
+.pmenu-btn:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.pmenu-btn:disabled { opacity: .5; cursor: default; }
+.sp-card .pmenu { position: static; } /* the list opens above the whole bar, not over its title */
+.sp-card .pmenu-list { left: 18px; }
+.sp-card .pmenu-btn { color: rgb(255 255 255 / 78%); }
+.sp-card .pmenu-btn:hover:not(:disabled), .sp-card .pmenu-btn[aria-expanded="true"] { background: rgb(255 255 255 / 12%); color: #fff; }
+.sp-card .pmenu-btn:focus-visible { outline-color: #fff; }
+.pmenu-list {
+  position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 20; transform-origin: 0 100%;
+  min-width: 300px; margin: 0; padding: 4px; list-style: none;
+  background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(23 23 23 / 16%);
+  animation: pm-in .16s var(--sp-ease, ease-out) backwards;
+}
+.pmenu-option {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  padding: 7px 10px; border-radius: 6px; font: inherit; font-size: 13px; color: var(--color-text);
+  transition: background-color .12s ease-out;
+}
+.pmenu-option:hover, .pmenu-option:focus-visible { background: var(--color-surface-sunken); outline: none; }
+.pmenu-score { flex: none; color: var(--color-text-faint); }
+
+/* ---------------------------------------------------------------- the plan (checklist) */
+
+.plan-card {
+  width: 100%; margin: 4px 0;
+  padding: 12px 14px 8px;
+  background: var(--color-bg); color: var(--color-text);
+  border: 1px solid var(--color-border-strong); border-radius: 12px;
+  box-shadow: 0 6px 24px rgb(23 23 23 / 12%);
+  animation: sp-rise .22s var(--sp-ease) backwards;
+}
+.flyer .plan-card, .flyer .sp-card { width: 100%; height: 100%; margin: 0; animation: none; box-shadow: none; }
+.plan-eyebrow { font-size: 11px; line-height: 1.2; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-faint); }
+.plan-card .plan-title { margin: 4px 0 8px; color: var(--color-text); font-size: 14px; line-height: 1.35; font-weight: var(--fw-medium); }
+.plan-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.plan-step { display: flex; align-items: center; gap: 9px; padding: 3px 0; font-size: 13px; line-height: 1.4; }
+.plan-box {
+  flex: none; width: 16px; height: 16px; display: inline-grid; place-items: center; border-radius: 50%;
+  border: 1.5px solid var(--color-border-strong); background: var(--color-surface); font-size: 10px; color: var(--color-text-muted);
+}
+.plan-done .plan-box { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.plan-doing .plan-box { border-color: var(--color-text); color: var(--color-text); }
+.plan-alert .plan-box { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+.plan-alert .plan-label { color: var(--color-danger); }
+
+/* ------------------------------------------------------------------ the flying card */
+
+.flyer { position: fixed; z-index: 200; margin: 0; overflow: hidden; pointer-events: none; will-change: opacity; }
+.flyer-inner { transform-origin: 0 0; will-change: transform, opacity; }
+/* The landing face: how the card looks once it is in the Environment column (the real row's own markup and
+   classes, at real size, not scaled). It cross-fades in over the scaled card during the flight, so the card
+   turns into the row without a visual jump. Opaque white like the column, so nothing shows through. */
+.flyer-land { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: var(--color-bg); will-change: opacity; }
+.flyer-land .envproc-box { cursor: default; }
+
+/* While a card flies into an Environment slot, the slot waits (it fades in when the card lands: the Flyer takes
+   the slot's name out of data-hold a little before the end, and only a held slot has no transition). */
+[data-env-slot] { transition: opacity .25s ease; }
+body[data-hold~="context"] [data-env-slot="context"],
+body[data-hold~="procedure"] [data-env-slot="procedure"] { opacity: 0; transition: none; }
+
+@keyframes sp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sp-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pm-in { from { opacity: 0; transform: translateY(4px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sp-slot, .plan-card, .pmenu-list, .sp-info-icon::after, .sp-info-icon svg { animation: none; }
+  .sp-frozen .sp-actions { animation: none; opacity: 0; }
+  .sp-line span { transition: none; }
+  .sp-card .sp-actions .btn, .pmenu-btn, .pmenu-btn svg, .pmenu-option { transition: none; }
+  .sp-card .sp-actions .btn:active:not(:disabled) { transform: none; }
+}

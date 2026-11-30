@@ -1,0 +1,141 @@
+/* Demo guide page: one readable column in the cockpit's design. */
+.guide-page { height: 100%; overflow-y: auto; background: var(--color-bg); color: var(--color-text); }
+.guide-page-bar { position: sticky; top: 0; z-index: 3; height: 45px; background: #fff; border-bottom: 1px solid var(--color-border); }
+.guide-page-bar-in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 19px; }
+.guide-page-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.guide-page-logo { display: block; height: 19px; width: auto; }
+.guide-page-sep { width: 1px; height: 18px; background: var(--color-border-strong); }
+.guide-page-kind { font-size: 14px; color: var(--color-text-muted); white-space: nowrap; }
+.guide-page-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--color-text); text-decoration: none; padding: 5px 12px; border: 1px solid var(--color-border-strong); border-radius: 999px; background: #fff; white-space: nowrap; transition: background .15s ease; }
+.guide-page-back:hover { background: var(--color-surface-sunken); }
+.guide-page-back:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+
+.guide-page-main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+.guide-page-foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 12.5px; color: var(--color-text-muted); text-align: center; }
+
+.md { font-size: 15.5px; line-height: 1.65; color: var(--color-text); }
+.md > :first-child { margin-top: 0; }
+.md h1 { font-size: 30px; line-height: 1.2; font-weight: var(--fw-medium); letter-spacing: -0.015em; margin: 0 0 20px; }
+.md h2 { font-size: 21px; line-height: 1.3; font-weight: var(--fw-medium); letter-spacing: -0.01em; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+.md h1 + h2 { border-top: 0; padding-top: 0; margin-top: 28px; }
+.md h3 { font-size: 17px; font-weight: var(--fw-medium); margin: 28px 0 8px; }
+.md h4 { font-size: 15.5px; font-weight: var(--fw-medium); margin: 22px 0 6px; color: var(--color-text-muted); }
+.md p { margin: 0 0 14px; }
+.md ul, .md ol { margin: 0 0 16px; padding-left: 24px; }
+.md li { margin: 4px 0; padding-left: 2px; }
+.md li > ul, .md li > ol { margin: 4px 0 4px; }
+.md a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+.md a:hover { text-decoration-color: var(--color-text); }
+.md strong { font-weight: var(--fw-medium); }
+.md code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; padding: 1px 5px; border-radius: 5px; background: var(--color-surface-sunken); }
+.md pre { margin: 0 0 18px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-muted); line-height: 1.5; }
+.md pre code { padding: 0; background: none; font-size: 13px; }
+.md blockquote { margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 3px solid var(--color-border-strong); color: var(--color-text-muted); }
+.md blockquote > :last-child { margin-bottom: 0; }
+.md hr { border: 0; border-top: 1px solid var(--color-border); margin: 28px 0; }
+.md .md-table { margin: 0 0 18px; overflow-x: auto; }
+.md table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.md th, .md td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--color-border); }
+.md th { font-weight: var(--fw-medium); color: var(--color-text-muted); border-bottom-color: var(--color-border-strong); }
+@media (max-width: 640px) { .guide-page-main { padding: 28px 16px 48px; } .md h1 { font-size: 26px; } }
+
+/* ---- Guide extras (see markdown.tsx): step cards, see / do / say blocks, callouts, flow chips, keys. ---- */
+.guide-page-main { max-width: 1120px; }
+.md.md > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+.md > h1 { font-size: 38px; letter-spacing: -0.02em; margin-bottom: 10px; }
+.md.md > h1 + p { margin-bottom: 4px; font-size: 14px; color: var(--color-text-muted); }
+.md > h1 + p strong { color: var(--color-text-muted); font-weight: var(--fw-regular, 400); }
+.md > h1 { margin-bottom: 14px; }
+.md > h1 + p + p { font-size: 18.5px; line-height: 1.55; margin: 20px 0 8px; }
+.md h2 { margin: 52px 0 14px; padding-top: 0; border-top: 0; font-size: 24px; letter-spacing: -0.015em; }
+.md > h2 + * { margin-top: 0; }
+.md > ol, .md > .md-block ol, .md > .md-stepcard ol, .md .md-callout ol { list-style: none; padding-left: 0; counter-reset: md-n; }
+.md ol:not(.md-flow) > li { counter-increment: md-n; position: relative; padding: 4px 0 4px 40px; margin: 6px 0; min-height: 28px; }
+.md ol:not(.md-flow) > li::before { content: counter(md-n); position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--color-text); color: #fff; font-size: 14px; font-weight: var(--fw-medium); }
+.md ul { list-style: none; padding-left: 0; }
+.md ul > li { position: relative; padding-left: 22px; margin: 7px 0; }
+.md ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-muted); }
+.md strong { color: var(--color-text); }
+
+.md .md-key { display: inline-block; min-width: 24px; padding: 1px 8px; border: 1px solid var(--color-border-strong); border-bottom-width: 2px; border-radius: 6px; background: #fff; font: inherit; font-size: .9em; font-weight: var(--fw-medium); text-align: center; line-height: 1.4; }
+
+/* The steps at a glance. */
+.md .md-flow { list-style: none; counter-reset: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; padding: 0; }
+.md .md-flow > li { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 14px 9px 9px; min-height: 0; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; font-size: 14.5px; line-height: 1.2; }
+.md .md-flow > li::before { content: none; }
+.md .md-flow-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--color-text); color: #fff; font-size: 13px; font-weight: var(--fw-medium); }
+
+/* One card per demo step, with a big number. */
+.md .md-stepcard { margin: 40px 0 0; padding: 22px 24px 8px; border: 1px solid var(--color-border); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 8px 24px -16px rgba(0, 0, 0, .12); }
+.md .md-step-title { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 0; border: 0; font-size: 24px; line-height: 1.2; }
+.md .md-step-n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--color-text); color: #fff; font-size: 22px; font-weight: var(--fw-medium); }
+.md .md-stepcard > :last-child { margin-bottom: 14px; }
+
+/* What you will see / do / say. */
+.md .md-block { margin: 0 0 16px; padding: 12px 16px 10px; border-radius: 12px; background: var(--color-surface-muted); }
+.md .md-block > :last-child { margin-bottom: 4px; }
+.md .md-block-label { margin-bottom: 8px; font-size: 12px; font-weight: var(--fw-medium); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.md .md-do { background: #fff; border: 1.5px solid var(--color-text); }
+.md .md-do .md-block-label { color: var(--color-text); }
+.md .md-see { background: var(--color-surface-sunken); }
+.md .md-say { background: transparent; padding: 0 0 4px; }
+.md .md-say .md-block-label { margin-bottom: 10px; }
+.md .md-bubble { margin: 0 0 8px; padding: 10px 14px; max-width: 92%; border-radius: 16px 16px 4px 16px; background: var(--color-text); color: #fff; font-size: 15px; line-height: 1.45; }
+.md .md-bubble strong { color: #fff; }
+
+/* Callouts. */
+.md .md-callout { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--color-border); border-left-width: 4px; background: #fff; }
+.md .md-callout > :last-child { margin-bottom: 0; }
+.md .md-callout-label { margin-bottom: 4px; font-size: 12px; font-weight: var(--fw-medium); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.md .md-callout-tip { border-left-color: var(--color-ok, #2e7d4f); }
+.md .md-callout-tip .md-callout-label { color: var(--color-ok, #2e7d4f); }
+.md .md-callout-warn { border-left-color: var(--color-danger, #c0392b); background: #fdf3f1; }
+.md .md-callout-warn .md-callout-label { color: var(--color-danger, #c0392b); }
+
+@media (max-width: 640px) {
+  .guide-page-kind, .guide-page-sep { display: none; }
+  .md > h1 { font-size: 30px; }
+  .md h2 { font-size: 21px; margin-top: 44px; }
+  .md .md-stepcard { padding: 16px 14px 4px; border-radius: 14px; margin-top: 34px; }
+  .md .md-step-title { font-size: 20px; gap: 12px; }
+  .md .md-step-n { width: 38px; height: 38px; font-size: 19px; }
+  .md .md-flow > li { font-size: 14px; }
+  .md .md-bubble { max-width: 100%; }
+}
+
+/* Gallery copy of the guide's typography. */
+.md-demo { width: 420px; max-width: 100%; padding: 16px 20px; border: 1px solid var(--color-border); border-radius: 12px; }
+
+/* ---- The one thing to do: a large dark block. ---- */
+.md .md-big { margin: 36px auto 28px; padding: 30px 32px 32px; border-radius: 20px; background: var(--color-text); color: #fff; text-align: center; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55); }
+.md .md-big p { margin: 0; }
+.md .md-big-lead { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .62); font-weight: var(--fw-medium); }
+.md .md-big-lead strong { color: inherit; font-weight: inherit; }
+.md .md-big-text { margin-top: 10px; font-size: 30px; line-height: 1.3; letter-spacing: -0.015em; font-weight: var(--fw-medium); }
+.md .md-big strong { color: #fff; }
+.md .md-big .md-key { margin: 0 2px; padding: 3px 16px 4px; border: 0; border-bottom: 3px solid #b9b9b3; border-radius: 10px; background: #fff; color: var(--color-text); font-size: .82em; letter-spacing: .06em; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+
+/* ---- The annotated screenshot. ---- */
+.md.md > .guide-figure { max-width: 1040px; margin: 20px auto 0; padding: 0; }
+.guide-shot-frame { position: relative; line-height: 0; border: 1px solid var(--color-border-strong); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 22px 44px -28px rgba(0, 0, 0, .35); }
+.guide-shot-img { display: block; width: 100%; height: auto; }
+.guide-shot-pin { position: absolute; width: 0; height: 0; }
+.guide-pin { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: var(--color-text); border: 2px solid #fff; color: #fff; font-size: 12.5px; line-height: 1; font-weight: var(--fw-medium); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.guide-shot-pin .guide-pin { position: absolute; left: -12px; top: -12px; }
+.md .guide-legend { list-style: none; margin: 18px auto 0; padding: 0; max-width: 720px; }
+.md .guide-legend li::before { content: none; }
+.md .guide-legend li { padding-left: 0; display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 7px 0; font-size: 15.5px; line-height: 1.45; }
+.guide-legend .guide-pin { margin-top: 0; box-shadow: none; border-color: var(--color-text); }
+.guide-figure-stop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 720px; margin: 24px auto 0; }
+.md .guide-figure-stop .guide-legend { margin: 0; }
+.guide-figure-stop .guide-shot-frame { border-color: #efb8b2; }
+.md > p:last-child { margin-top: 26px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: 14px; background: #fff; font-size: 15.5px; }
+
+@media (max-width: 640px) {
+  .md .md-big { padding: 24px 18px 26px; border-radius: 16px; }
+  .md .md-big-text { font-size: 24px; }
+  .guide-pin { width: 20px; height: 20px; font-size: 11px; border-width: 1.5px; }
+  .guide-shot-pin .guide-pin { left: -10px; top: -10px; }
+  .guide-figure-stop { grid-template-columns: 1fr; gap: 12px; }
+  .guide-legend li { font-size: 15px; }
+}

@@ -1,0 +1,358 @@
+{
+  "_lisez_moi": "Fichier identique dans les 4 repos. Version 2 (6 nov. 17h40) : noms d'arrêts vérifiés contre le GTFS Emirates Mobilités du 8/11/2026. Noms de personnes fictifs. Horloge commune : 18:40:00 au reset, recalée à chaque étape du scénario (18:42, 18:44, 19:05).",
+  "reseau": "Réseau Emirates Multimodalité",
+  "poste": "Poste n°43 (Tetra)",
+  "operateur_connecte": {
+    "identifiant": "regul43",
+    "nom": "Marc LEROY",
+    "trigramme": "MLR"
+  },
+  "date_demo": "2026-11-08",
+  "lignes": {
+    "T2": {
+      "nom": "TRAMWAY T2",
+      "couleur_synoptique": "vert",
+      "sens_aller": "CHE -> VLM",
+      "arrets": [
+        {
+          "code": "CHE",
+          "nom": "Chenôve Centre"
+        },
+        {
+          "code": "LMA",
+          "nom": "Le Mail"
+        },
+        {
+          "code": "VLD",
+          "nom": "Valendons"
+        },
+        {
+          "code": "CAR",
+          "nom": "Carraz"
+        },
+        {
+          "code": "BOU",
+          "nom": "Bourroches"
+        },
+        {
+          "code": "JAU",
+          "nom": "Jaurès"
+        },
+        {
+          "code": "MAI",
+          "nom": "1er Mai"
+        },
+        {
+          "code": "MON",
+          "nom": "Monge Cité de la gastronomie"
+        },
+        {
+          "code": "FOC",
+          "nom": "Foch Gare"
+        },
+        {
+          "code": "DAR",
+          "nom": "Darcy"
+        },
+        {
+          "code": "GOD",
+          "nom": "Godrans Les Halles"
+        },
+        {
+          "code": "REP",
+          "nom": "République"
+        },
+        {
+          "code": "DRA",
+          "nom": "Drapeau"
+        },
+        {
+          "code": "JUN",
+          "nom": "Junot"
+        },
+        {
+          "code": "NAT",
+          "nom": "Nation"
+        },
+        {
+          "code": "EUR",
+          "nom": "Europe - Simone Veil"
+        },
+        {
+          "code": "TOI",
+          "nom": "Toison d'Or"
+        },
+        {
+          "code": "ZEN",
+          "nom": "Zénith"
+        },
+        {
+          "code": "SAN",
+          "nom": "Pôle Santé"
+        },
+        {
+          "code": "GIR",
+          "nom": "Giroud"
+        },
+        {
+          "code": "VLM",
+          "nom": "Dijon Valmy"
+        }
+      ]
+    },
+    "T1": {
+      "nom": "TRAMWAY T1",
+      "couleur_synoptique": "ocre/orange",
+      "sens_aller": "GAR -> QUE",
+      "arrets": [
+        {
+          "code": "GAR",
+          "nom": "Dijon Gare"
+        },
+        {
+          "code": "FOC",
+          "nom": "Foch Gare"
+        },
+        {
+          "code": "DAR",
+          "nom": "Darcy"
+        },
+        {
+          "code": "GOD",
+          "nom": "Godrans Les Halles"
+        },
+        {
+          "code": "REP",
+          "nom": "République"
+        },
+        {
+          "code": "AUD",
+          "nom": "Auditorium"
+        },
+        {
+          "code": "POI",
+          "nom": "Poincaré"
+        },
+        {
+          "code": "GRE",
+          "nom": "Grésilles Trimolet"
+        },
+        {
+          "code": "PDS",
+          "nom": "Parc des Sports"
+        },
+        {
+          "code": "CHU",
+          "nom": "CHU - Hôpitaux"
+        },
+        {
+          "code": "ERA",
+          "nom": "Erasme"
+        },
+        {
+          "code": "UNI",
+          "nom": "Université"
+        },
+        {
+          "code": "MAZ",
+          "nom": "Mazen Sully"
+        },
+        {
+          "code": "OLY",
+          "nom": "Piscine Olympique"
+        },
+        {
+          "code": "CAP",
+          "nom": "Cap Vert"
+        },
+        {
+          "code": "GMA",
+          "nom": "Grand Marché"
+        },
+        {
+          "code": "QUE",
+          "nom": "QUETIGNY Centre La Parenthèse"
+        }
+      ]
+    }
+  },
+  "depot": {
+    "code": "CEM",
+    "nom": "Centre d'exploitation et de maintenance (Chenôve)"
+  },
+  "rames": [
+    {
+      "parc": "1022",
+      "sv": "T209",
+      "sm": "9209",
+      "ligne": "T2",
+      "sens": "A",
+      "position": "DRA",
+      "avance_retard": "R 6",
+      "service_agent": "2703",
+      "matricule": "1283",
+      "conducteur": "Julien MARCHAND",
+      "role_scenario": "rame en panne de traction entre REP et DRA"
+    },
+    {
+      "parc": "1015",
+      "sv": "T206",
+      "sm": "9206",
+      "ligne": "T2",
+      "sens": "A",
+      "position": "REP",
+      "avance_retard": "A 0",
+      "service_agent": "2706",
+      "matricule": "1412",
+      "conducteur": "Sophie RENAUD",
+      "role_scenario": "rame qui demande à franchir le signal fermé à République"
+    },
+    {
+      "parc": "1003",
+      "sv": "T204",
+      "sm": "9204",
+      "ligne": "T2",
+      "sens": "A",
+      "position": "FOC",
+      "avance_retard": "R 1",
+      "service_agent": "2704",
+      "matricule": "1090",
+      "conducteur": "Karim BENALI"
+    },
+    {
+      "parc": "1011",
+      "sv": "T202",
+      "sm": "9202",
+      "ligne": "T2",
+      "sens": "R",
+      "position": "NAT",
+      "avance_retard": "A 1",
+      "service_agent": "2702",
+      "matricule": "1177",
+      "conducteur": "Claire FONTAINE"
+    },
+    {
+      "parc": "1007",
+      "sv": "T201",
+      "sm": "9201",
+      "ligne": "T2",
+      "sens": "R",
+      "position": "SAN",
+      "avance_retard": "R 2",
+      "service_agent": "2701",
+      "matricule": "1235",
+      "conducteur": "Thomas GIRARD"
+    },
+    {
+      "parc": "1030",
+      "sv": "T210",
+      "sm": "9210",
+      "ligne": "T2",
+      "sens": "A",
+      "position": "LMA",
+      "avance_retard": "R 3",
+      "service_agent": "2710",
+      "matricule": "1318",
+      "conducteur": "Nadia BOUZID"
+    },
+    {
+      "parc": "1024",
+      "sv": "T107",
+      "sm": "9107",
+      "ligne": "T1",
+      "sens": "A",
+      "position": "AUD",
+      "avance_retard": "A 0",
+      "service_agent": "2607",
+      "matricule": "1209",
+      "conducteur": "Paul MOREAU"
+    },
+    {
+      "parc": "1026",
+      "sv": "T104",
+      "sm": "9104",
+      "ligne": "T1",
+      "sens": "R",
+      "position": "ERA",
+      "avance_retard": "R 1",
+      "service_agent": "2604",
+      "matricule": "1144",
+      "conducteur": "Inès LAMBERT"
+    },
+    {
+      "parc": "1005",
+      "sv": "T102",
+      "sm": "9102",
+      "ligne": "T1",
+      "sens": "A",
+      "position": "CAP",
+      "avance_retard": "A 2",
+      "service_agent": "2602",
+      "matricule": "1061",
+      "conducteur": "Hugo PERRIN"
+    },
+    {
+      "parc": "1020",
+      "sv": "T105",
+      "sm": "9105",
+      "ligne": "T1",
+      "sens": "R",
+      "position": "GAR",
+      "avance_retard": "A 0",
+      "service_agent": "2605",
+      "matricule": "1388",
+      "conducteur": "Léa ROUSSEL"
+    }
+  ],
+  "contacts_terrain": [
+    {
+      "nom": "David MERCIER",
+      "role": "Agent de maîtrise terrain (AVSR)",
+      "talky": "68",
+      "matricule": "2475"
+    },
+    {
+      "nom": "Élodie CARON",
+      "role": "Maintenance d'astreinte tram",
+      "talky": "71",
+      "matricule": "3012"
+    },
+    {
+      "nom": "Franck DUVAL",
+      "role": "Cadre de permanence",
+      "talky": "12",
+      "matricule": "0091"
+    }
+  ],
+  "scenario_demo": {
+    "nom": "Mode dégradé République : rame en panne et demande de franchissement",
+    "etapes": [
+      {
+        "id": "reset",
+        "effet": "état initial, réseau normal, alarmes de fond habituelles"
+      },
+      {
+        "id": "panne_1022",
+        "heure": "18:42",
+        "effet": "alarme dérangement aiguillage débranchement République ; rame 1022 immobilisée, section REP-DRA voie 1 occupée (rouge) ; appel urgent du conducteur de la 1022 en attente dans la phonie"
+      },
+      {
+        "id": "demande_franchissement_1015",
+        "heure": "18:44",
+        "effet": "rame 1015 arrêtée devant le signal fermé de République ; appel du conducteur de la 1015 en attente dans la phonie"
+      },
+      {
+        "id": "retour_normal",
+        "heure": "19:05",
+        "effet": "section REP-DRA libérée, alarmes acquittées"
+      }
+    ]
+  },
+  "horloge": {
+    "reset": "18:40:00",
+    "panne_1022": "18:42:00",
+    "demande_franchissement_1015": "18:44:00",
+    "retour_normal": "19:05:00",
+    "source_de_verite": "GET <SAEIV_URL>/api/state -> heure"
+  }
+}

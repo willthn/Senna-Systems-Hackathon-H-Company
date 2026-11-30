@@ -1,0 +1,25 @@
+{
+  "id": "call_recall_1015",
+  "direction": "outbound",
+  "caller": "Sophie RENAUD",
+  "role": "driver",
+  "vehicle": "1015",
+  "service": "T206",
+  "stop": "République",
+  "trigger": "command block.stop",
+  "on_end": "POST {SAEIV_URL}/api/scenario/arret_1015 after Senna's turn (index 0)",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "senna",
+      "audio": "/audio/recall_1015/01.mp3",
+      "text": "1015, Control. Order cancelled. Do not pass, the République to Drapeau section is occupied by tram 1022. Stop now."
+    },
+    {
+      "index": 1,
+      "speaker": "driver",
+      "audio": "/audio/recall_1015/02.mp3",
+      "text": "Copy Control, stopping at the signal."
+    }
+  ]
+}
