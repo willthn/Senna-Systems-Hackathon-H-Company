@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 48" width="1280" height="48" role="img" aria-labelledby="t d">
-<title id="t">Divider</title>
-<desc id="d">A thin rail line that changes track.</desc>
-<path fill="none" stroke="#2A2A28" d="M0 36.5H600M680 11.5H1280"/>
-<path fill="none" stroke="#6E6E69" stroke-width="1.4" d="M560 36.5H600C640 36.5 640 11.5 680 11.5H720"/>
-</svg>

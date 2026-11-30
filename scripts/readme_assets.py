@@ -7,7 +7,8 @@
 Run from the repo root:  uv run scripts/readme_assets.py [path to the DM Sans variable font]
 
 Text is drawn as outlines (DM Sans): GitHub shows SVG files as images and loads no font.
-Colours come from the brand wallpapers (light and dark), ink and radius from the Senna design system.
+The README is white for everyone, whatever the GitHub theme.
+Colours come from the light brand wallpapers, ink and radius from the Senna design system.
 """
 
 import re
@@ -28,8 +29,6 @@ RADIUS = 5.23
 THEMES = {
     "light": {"bg": "#FFFFFF", "grid": "#E4E4E1", "rail": "#A3A39E", "logo": "#000000", "text": "#181818",
               "muted": "#585858", "panel": "#F7F7F7", "bar": "#E5E7EB", "chip": "#FFFFFF"},
-    "dark": {"bg": "#0F0F0E", "grid": "#2A2A28", "rail": "#6E6E69", "logo": "#FFFFFF", "text": "#FFFFFF",
-             "muted": "#B5B3AE", "panel": "#181818", "bar": "#2A2A2A", "chip": "#181818"},
 }
 REGULAR, MEDIUM, SEMIBOLD = 400, 500, 600
 

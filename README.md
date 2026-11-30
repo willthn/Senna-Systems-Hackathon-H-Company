@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Senna Systems: the AI copilot for tram control centres" width="100%">
-  </picture>
+  <img src="docs/assets/hero-light.svg" alt="Senna Systems: the AI copilot for tram control centres" width="100%">
 </p>
 
 <p align="center">
@@ -10,10 +7,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/stack-dark.svg">
-    <img src="docs/assets/stack-light.svg" alt="Partners: H Company (computer-use agents), Claude (brain), Gladia (live speech-to-text), 42AI (hackathon). Stack: Python 3.12, FastAPI (back), React (cockpit), TypeScript, Vite, Docker, Railway (hosting), Playwright (screenshots)" width="820">
-  </picture>
+  <img src="docs/assets/stack-light.svg" alt="Partners: H Company (computer-use agents), Claude (brain), Gladia (live speech-to-text), 42AI (hackathon). Stack: Python 3.12, FastAPI (back), React (cockpit), TypeScript, Vite, Docker, Railway (hosting), Playwright (screenshots)" width="820">
 </p>
 
 <p align="center">
@@ -28,10 +22,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## The idea in 30 seconds
@@ -53,20 +44,14 @@ The demo scenario: **tram 1022** loses traction between two stops with about 80 
 ![The Senna cockpit, annotated: call and transcript, Senna's question, actions, procedure and context, live agent screens](docs/assets/cockpit-annotated.svg)
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Why it is hard: the AI knows nothing
 
 This is the heart of the project. Most "AI copilot" demos quietly hand the model the data and an API. Senna does not.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/concept-dark.svg">
-  <img src="docs/assets/concept-light.svg" alt="A blank AI facing complex legacy tools" width="100%">
-</picture>
+<img src="docs/assets/concept-light.svg" alt="A blank AI facing complex legacy tools" width="100%">
 
 - **The agents start with zero knowledge of the situation.** Nobody tells them there is a breakdown, which tram, where, or what the regulator decided.
 - **There is no API and no integration** between the agents and the tools. The control-centre software cannot be scripted from the outside.
@@ -90,10 +75,7 @@ This is the heart of the project. Most "AI copilot" demos quietly hand the model
 That is why the work is in the loop around the model: grounding, small verified steps, retries, confirmations, and a safety net that does not depend on an LLM.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Features
@@ -165,10 +147,7 @@ Each tool has a short **knowledge sheet** (about 400 words) given to its agent a
 - A **hosted version** (one Docker image on Railway: cockpit and back on one address) is protected by a login. A **replay backup** runs the recorded scenario without any external service.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## How it works
@@ -288,10 +267,7 @@ flowchart LR
 The contract has about twenty events (`incident.detected`, `procedure.proposed`, `action.updated`, `block.alert`, `recap`, ...) and fifteen commands (`procedure.confirm`, `action.confirm_click`, `block.stop`, `incident.close`, ...). A reloaded page receives `state.full` and loses nothing. Everything Senna shows and every identifier is in English; only the legacy tools stay in French.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Partners and stack
@@ -309,10 +285,7 @@ The contract has about twenty events (`incident.detected`, `procedure.proposed`,
 Built with Python 3.12 and FastAPI (back), React 19, TypeScript and Vite (cockpit), Docker (one image), and Playwright (to generate the guide screenshots).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Try it
@@ -327,10 +300,7 @@ A hosted version is running, **behind a login: access is given to the jurors**. 
 6. Press **Close incident** and open the incident report.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Run it locally
@@ -379,10 +349,7 @@ cd front && npm run build
 The second command checks the recorded scenario and every example of the contract against the shared types. To build the hosted image: `docker build -t senna .`
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Repository map
@@ -407,10 +374,7 @@ Dockerfile      one image: the cockpit and the back
 ```
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Contract and docs
@@ -427,10 +391,7 @@ Dockerfile      one image: the cockpit and the back
 | [`procedures/`](procedures) | The procedures: tram breakdown, request to pass a closed signal |
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Limits: what is scripted and what is real
@@ -454,10 +415,7 @@ An honest list, because a hackathon demo has to be repeatable.
 - Timings from the last real run, on 7 November: the five actions were done about 90 seconds after the plan was confirmed. The incident state lives in the process memory, so the hosted service runs a single replica.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rail-dark.svg">
-    <img src="docs/assets/rail-light.svg" alt="" width="100%">
-  </picture>
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
 </p>
 
 ## Credits
