@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Senna Systems: the AI copilot for tram control centres" width="100%">
+  <img src="docs/assets/hero-light.svg" alt="Senna Systems: the AI copilot for tram control centres" width="100%">
 </p>
 
 <p align="center">
@@ -7,19 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hcompany.ai"><img alt="H Company" src="https://img.shields.io/badge/H%20Company-computer--use%20agents-171717?style=flat-square"></a>
-  <a href="https://www.anthropic.com"><img alt="Anthropic Claude" src="https://img.shields.io/badge/Claude-brain-D97757?style=flat-square&logo=anthropic&logoColor=white"></a>
-  <img alt="Gladia" src="https://img.shields.io/badge/Gladia-live%20speech--to--text-171717?style=flat-square">
-  <img alt="42AI" src="https://img.shields.io/badge/42AI-hackathon-171717?style=flat-square">
-  <br>
-  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-back-009688?style=flat-square&logo=fastapi&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-cockpit-149ECA?style=flat-square&logo=react&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
-  <img alt="Railway" src="https://img.shields.io/badge/Railway-hosting-0B0D0E?style=flat-square&logo=railway&logoColor=white">
-  <img alt="Playwright" src="https://img.shields.io/badge/Playwright-screenshots-2EAD33?style=flat-square&logo=playwright&logoColor=white">
+  <img src="docs/assets/stack-light.svg" alt="Partners: H Company (computer-use agents), Claude (brain), Gladia (live speech-to-text), 42AI (hackathon). Stack: Python 3.12, FastAPI (back), React (cockpit), TypeScript, Vite, Docker, Railway (hosting), Playwright (screenshots)" width="820">
 </p>
 
 <p align="center">
@@ -33,7 +21,9 @@
   <a href="#limits-what-is-scripted-and-what-is-real">Limits</a>
 </p>
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## The idea in 30 seconds
 
@@ -53,13 +43,15 @@ The demo scenario: **tram 1022** loses traction between two stops with about 80 
 
 ![The Senna cockpit, annotated: call and transcript, Senna's question, actions, procedure and context, live agent screens](docs/assets/cockpit-annotated.svg)
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Why it is hard: the AI knows nothing
 
 This is the heart of the project. Most "AI copilot" demos quietly hand the model the data and an API. Senna does not.
 
-![A blank AI facing complex legacy tools](docs/assets/concept.svg)
+<img src="docs/assets/concept-light.svg" alt="A blank AI facing complex legacy tools" width="100%">
 
 - **The agents start with zero knowledge of the situation.** Nobody tells them there is a breakdown, which tram, where, or what the regulator decided.
 - **There is no API and no integration** between the agents and the tools. The control-centre software cannot be scripted from the outside.
@@ -82,7 +74,9 @@ This is the heart of the project. Most "AI copilot" demos quietly hand the model
 
 That is why the work is in the loop around the model: grounding, small verified steps, retries, confirmations, and a safety net that does not depend on an LLM.
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Features
 
@@ -152,7 +146,9 @@ Each tool has a short **knowledge sheet** (about 400 words) given to its agent a
 - A built-in **demo guide** (`/guide`) explains the scenario in under a minute, with the annotated cockpit. The welcome screen asks you to open it before **Start the demo**.
 - A **hosted version** (one Docker image on Railway: cockpit and back on one address) is protected by a login. A **replay backup** runs the recorded scenario without any external service.
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## How it works
 
@@ -161,7 +157,9 @@ Each tool has a short **knowledge sheet** (about 400 words) given to its agent a
 The cockpit talks to one FastAPI back through a WebSocket (events) and a small HTTP API (commands). The back **reads** the three tools through their state endpoint and lets H agents **act** on them through their screens.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#181818", "primaryBorderColor": "#6E6E69", "lineColor": "#777772", "clusterBkg": "transparent", "clusterBorder": "#777772", "titleColor": "#777772", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
 flowchart LR
+  classDef default fill:#181818,color:#FFFFFF,stroke:#6E6E69
   cockpit["Cockpit<br/>React + Vite<br/>(regulator's browser)"]
 
   subgraph back["FastAPI back, one Docker image on Railway"]
@@ -202,9 +200,10 @@ flowchart LR
 ### A full incident, from the 1022 call to the closing report
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#FFFFFF", "actorBkg": "#181818", "actorTextColor": "#FFFFFF", "actorBorder": "#6E6E69", "actorLineColor": "#777772", "signalColor": "#777772", "signalTextColor": "#777772", "labelBoxBkgColor": "#181818", "labelBoxBorderColor": "#6E6E69", "labelTextColor": "#FFFFFF", "loopTextColor": "#777772", "noteBkgColor": "#F7F7F7", "noteTextColor": "#181818", "noteBorderColor": "#E5E7EB", "sequenceNumberColor": "#FFFFFF"}}}%%
 sequenceDiagram
   autonumber
-  actor R as Regulator
+  participant R as Regulator
   participant C as Cockpit
   participant B as Back (bus)
   participant L as Claude
@@ -249,7 +248,9 @@ sequenceDiagram
 Everything the cockpit shows is an **event** on one in-process bus; everything the regulator does is a **command**. The shapes of both live in [`contrat/`](contrat) (the contract), shared by the back (Pydantic) and the front (TypeScript), and a script checks that the recorded demo scenario still matches them.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#181818", "primaryTextColor": "#181818", "primaryBorderColor": "#6E6E69", "lineColor": "#777772", "clusterBkg": "transparent", "clusterBorder": "#777772", "titleColor": "#777772", "edgeLabelBackground": "#F7F7F7", "tertiaryTextColor": "#181818"}}}%%
 flowchart LR
+  classDef default fill:#181818,color:#FFFFFF,stroke:#6E6E69
   mods["Observers · Call engine · Brain<br/>Agent executor · Safety rule"]
   bus(("Bus<br/>state + chronology"))
   cockpit["Cockpit<br/>store and screens"]
@@ -265,14 +266,16 @@ flowchart LR
 
 The contract has about twenty events (`incident.detected`, `procedure.proposed`, `action.updated`, `block.alert`, `recap`, ...) and fifteen commands (`procedure.confirm`, `action.confirm_click`, `block.stop`, `incident.close`, ...). A reloaded page receives `state.full` and loses nothing. Everything Senna shows and every identifier is in English; only the legacy tools stay in French.
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Partners and stack
 
 | | Role in Senna |
 |---|---|
-| **H Company** | The agents platform and models behind the computer-use agents, through the [`hai-agents`](https://pypi.org/project/hai-agents/) SDK (pinned). Each action gets a fresh session that sees screenshots, clicks and types. |
-| **Anthropic Claude** | The brain. Claude writes what the regulator reads (procedure summary, why each action, confidence, answers to free questions). Default model `claude-haiku-5-5`, set by `ANTHROPIC_MODEL`. A hand-written plan takes over if the model fails or is too slow. |
+| **[H Company](https://hcompany.ai)** | The agents platform and models behind the computer-use agents, through the [`hai-agents`](https://pypi.org/project/hai-agents/) SDK (pinned). Each action gets a fresh session that sees screenshots, clicks and types. |
+| **[Anthropic Claude](https://www.anthropic.com)** | The brain. Claude writes what the regulator reads (procedure summary, why each action, confidence, answers to free questions). Default model `claude-haiku-5-5`, set by `ANTHROPIC_MODEL`. A hand-written plan takes over if the model fails or is too slow. |
 | **Gladia** | Real-time speech-to-text for the regulator's voice. The back creates the session so the API key never reaches the browser. |
 | **Railway** | Hosts the demo: one Docker image holding the cockpit and the back. |
 | **ElevenLabs** | Voices of the scripted callers (generated once, stored as audio files). |
@@ -281,7 +284,9 @@ The contract has about twenty events (`incident.detected`, `procedure.proposed`,
 
 Built with Python 3.12 and FastAPI (back), React 19, TypeScript and Vite (cockpit), Docker (one image), and Playwright (to generate the guide screenshots).
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Try it
 
@@ -294,7 +299,9 @@ A hosted version is running, **behind a login: access is given to the jurors**. 
 5. Wait for tram 1015. When the red **STOP** appears, press it, or let Senna stop the tram after 10 seconds.
 6. Press **Close incident** and open the incident report.
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Run it locally
 
@@ -341,7 +348,9 @@ cd front && npm run build
 
 The second command checks the recorded scenario and every example of the contract against the shared types. To build the hosted image: `docker build -t senna .`
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Repository map
 
@@ -364,7 +373,9 @@ docs/           project plan, hosting guide, hand-off notes, README images
 Dockerfile      one image: the cockpit and the back
 ```
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Contract and docs
 
@@ -379,7 +390,9 @@ Dockerfile      one image: the cockpit and the back
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | Design decisions and how the back was built |
 | [`procedures/`](procedures) | The procedures: tram breakdown, request to pass a closed signal |
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Limits: what is scripted and what is real
 
@@ -401,7 +414,9 @@ An honest list, because a hackathon demo has to be repeatable.
 - The safety rule, the 10-second automatic stop and the human validations are **real code paths**, not animations.
 - Timings from the last real run, on 7 November: the five actions were done about 90 seconds after the plan was confirmed. The incident state lives in the process memory, so the hosted service runs a single replica.
 
----
+<p align="center">
+  <img src="docs/assets/rail-light.svg" alt="" width="100%">
+</p>
 
 ## Credits
 
